@@ -82,10 +82,12 @@ function core() {
 	$classes = [
 		ns( 'Core', 'Editor_Options' )            => f( 'core', 'editor-options.php' ),
 		ns( 'Core', 'Register_Type' )             => f( 'core', 'register-type.php' ),
-		ns( 'Core', 'Register_Sample_Type' )      => f( 'core', 'register-sample-type.php' ),
+		ns( 'Core', 'Register_Menu' )      => f( 'core', 'register-menu.php' ),
+		ns( 'Core', 'Register_Menu_Item' )      => f( 'core', 'register-menu-item.php' ),
+		ns( 'Core', 'Register_Rental' )      => f( 'core', 'register-rental.php' ),
 		ns( 'Core', 'Register_Admin' )            => f( 'core', 'register-admin.php' ),
 		ns( 'Core', 'Register_Tax' )              => f( 'core', 'register-tax.php' ),
-		ns( 'Core', 'Register_Sample_Tax' )       => f( 'core', 'register-sample-tax.php' ),
+		ns( 'Core', 'Register_Menu_Type' )       => f( 'core', 'register-menu-type.php' ),
 		ns( 'Core', 'Register_Media_Type' )       => f( 'core', 'register-media-type.php' ),
 		ns( 'Core', 'Register_Shortcode' )        => f( 'core', 'register-shortcode.php' ),
 		ns( 'Core', 'Register_Sample_Shortcode' ) => f( 'core', 'register-sample-shortcode.php' ),
@@ -234,6 +236,7 @@ function admin() {
 
 	$classes = [
 		ns( 'Admin', 'Add_Page' )                => f( 'backend', 'add-page.php' ),
+		ns( 'Admin', 'Totem_Menu_Page' )         => f( 'backend', 'totem-menu-page.php' ),
 		ns( 'Admin', 'Sample_Page' )             => f( 'backend', 'sample-page.php' ),
 		ns( 'Admin', 'Sample_Network_Page' )     => f( 'backend', 'sample-network-page.php' ),
 		ns( 'Admin', 'Sample_Subpage' )          => f( 'backend', 'sample-subpage.php' ),

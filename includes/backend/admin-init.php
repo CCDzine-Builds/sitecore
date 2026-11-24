@@ -131,6 +131,9 @@ function setup() {
  */
 function classes() {
 
+	$menu = new Classes\Admin\Totem_Menu_Page;
+	$menu->add_page();
+
 	if (
 		get_option( 'enable_custom_dashboard', false ) &&
 		Compat\acf_pro_ready()

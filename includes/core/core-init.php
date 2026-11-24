@@ -96,6 +96,18 @@ function classes() {
 	$admin_type = new Core_Class\Register_Admin;
 	$admin_type->add_type();
 
+	$menu_type = new Core_Class\Register_Menu;
+	$menu_type->add_type();
+
+	$item_type = new Core_Class\Register_Menu_Item;
+	$item_type->add_type();
+
+	$menu_tax = new Core_Class\Register_Menu_Type;
+	$menu_tax->add_tax();
+
+	// $rental_type = new Core_Class\Register_Rental;
+	// $rental_type->add_type();
+
 	/**
 	 * Editor options for WordPress
 	 *
@@ -108,17 +120,6 @@ function classes() {
 		if ( ! is_plugin_active( 'classic-editor/classic-editor.php' ) ) {
 			new Core_Class\Editor_Options;
 		}
-	}
-
-	if ( get_option( 'enable_sample_files', false ) ) {
-		$sample_type = new Core_Class\Register_Sample_Type;
-		$sample_type->add_type();
-
-		$sample_tax = new Core_Class\Register_Sample_Tax;
-		$sample_tax->add_tax();
-
-		$sample_shortcode = new Core_Class\Register_Sample_Shortcode;
-		$sample_shortcode->add_shortcode();
 	}
 }
 
