@@ -1,6 +1,6 @@
 <?php
 /**
- * Register rental post type
+ * Register rental
  *
  * @package    Totem
  * @subpackage Classes
@@ -8,7 +8,6 @@
  * @since      1.0.0
  */
 
-declare( strict_types = 1 );
 namespace Totem\Classes\Core;
 
 // Restrict direct access.
@@ -19,83 +18,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Register_Rental extends Register_Type {
 
 	/**
-	 * Post type
-	 *
-	 * @since  1.0.0
-	 * @access protected
-	 * @var    string The database name of the post type.
-	 */
-	protected $type_key = 'rental';
-
-	/**
-	 * Singular name
-	 *
-	 * @since  1.0.0
-	 * @access protected
-	 * @var    string The singular name of the post type.
-	 */
-	protected $singular = 'rental';
-
-	/**
-	 * Plural name
-	 *
-	 * @since  1.0.0
-	 * @access protected
-	 * @var    string The plural name of the post type.
-	 */
-	protected $plural = 'rentals';
-
-	/**
-	 * Menu icon
-	 *
-	 * @since  1.0.0
-	 * @access protected
-	 * @var    string The dashicon class.
-	 */
-	protected $menu_icon = 'dashicons-admin-home';
-
-	/**
-	 * Supports
-	 *
-	 * The built in fields/metaboxes supported by the post type.
-	 *
-	 * @since  1.0.0
-	 * @access protected
-	 * @var    array The array of support.
-	 */
-	protected $supports = [
-		'title',
-		'editor',
-		'thumbnail',
-		'excerpt',
-		'custom-fields',
-		'page-attributes'
-	];
-
-	/**
-	 * Settings page
-	 *
-	 * Add a settings page for the post type.
-	 *
-	 * @since  1.0.0
-	 * @access protected
-	 * @var    boolean Whether to create a settings page for this post type.
-	 */
-	protected $settings_page = false;
-
-	/**
-	 * Register priority
-	 *
-	 * When to register the post type.
-	 *
-	 * @since  1.0.0
-	 * @access protected
-	 * @var    integer The numeral to set hook priority.
-	 */
-	protected $priority = 20;
-
-	/**
 	 * Constructor method
+	 *
+	 * @see Register_Type::__construct()
 	 *
 	 * @since  1.0.0
 	 * @access public
@@ -103,8 +28,33 @@ class Register_Rental extends Register_Type {
 	 */
 	public function __construct() {
 
-		// Run the parent constructor method.
-		parent :: __construct();
+		/**
+		 * Keep singular and plural names lowercase and the
+		 * parent class will capitalize them where appropriate.
+		 */
+		$labels = [
+			'singular'    => __( 'rental', 'totem' ),
+			'plural'      => __( 'rentals', 'totem' ),
+			'description' => '',
+			'menu_icon'   => 'dashicons-admin-home',
+			'excerpt_mb'  => [
+				'title'       => __( 'Describe This Rental', 'totem' ),
+				'description' => __( 'Add a brief description of this content.', 'totem' )
+			]
+		];
+
+		$options = [
+			'menu_position' => 13,
+			'taxonomies'    => []
+		];
+
+		parent :: __construct(
+			'rental',
+			$labels,
+			$options,
+			$this->priority,
+			false
+		);
 	}
 
 	/**
@@ -142,7 +92,8 @@ class Register_Rental extends Register_Type {
 			return $args;
 		}
 
-		$args['menu_position'] = 13;
+		// Sample option.
+		// $args['menu_position'] = 3;
 
 		return $args;
 	}
@@ -164,5 +115,23 @@ class Register_Rental extends Register_Type {
 		$type_obj->labels->menu_name = __( 'Rentals', 'totem' );
 		$type_obj->labels->all_items = __( 'All Rentals', 'totem' );
 		$type_obj->labels->add_new   = __( 'New Rental', 'totem' );
+	}
+
+	/**
+	 * Template
+	 *
+	 * Array of blocks to use as the default initial state for an editor session.
+	 * Each item should be an array containing block name and optional attributes.
+	 *
+	 * Only used by WordPress 5.0.0 and greater.
+	 *
+	 * @since  1.0.0
+	 * @access protected
+	 * @return array Returns the array of blocks in the template.
+	 */
+	protected function template() {
+
+		$template = [];
+		return $template;
 	}
 }

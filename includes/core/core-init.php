@@ -36,7 +36,7 @@ function setup() {
 	add_action( 'plugins_loaded', $ns( 'classes' ) );
 
 	if ( get_option( 'remove_blog' ) ) {
-		Remove_Blog\setup();
+		// Remove_Blog\setup();
 	}
 
 	// Add taxonomies to the page post type.
@@ -105,8 +105,8 @@ function classes() {
 	$menu_tax = new Core_Class\Register_Menu_Type;
 	$menu_tax->add_tax();
 
-	// $rental_type = new Core_Class\Register_Rental;
-	// $rental_type->add_type();
+	$rental_type = new Core_Class\Register_Rental;
+	$rental_type->add_type();
 
 	/**
 	 * Editor options for WordPress
