@@ -105,7 +105,7 @@ function admin_menu() {
 
 	remove_menu_page( 'edit.php' );
 	remove_menu_page( 'edit-comments.php' );
-	remove_submenu_page( 'options-general.php', 'options-discussion.php' );
+	// remove_submenu_page( 'options-general.php', 'options-discussion.php' );
 }
 
 /**
@@ -465,7 +465,7 @@ function redirect() {
 
 	// Redirect if the user is on any of the comments pages.
 	elseif ( 'comment.php' == $pagenow || 'edit-comments.php' == $pagenow || 'options-discussion.php' == $pagenow ) {
-		wp_redirect( admin_url( '/', 'http' ), 302 );
+		// wp_redirect( admin_url( '/', 'http' ), 302 );
 		exit;
 	}
 }
