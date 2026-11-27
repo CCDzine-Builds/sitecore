@@ -45,12 +45,8 @@ function setup() {
  */
 function classes() {
 
-	if (
-		class_exists( 'Totem\Classes\Widgets\Sample_Widget' ) &&
-		get_option( 'enable_sample_files', false )
-	) {
-		new Widgets_Class\Sample_Widget;
-	}
+	new Widgets_Class\Map_Embed_Widget;
+	new Widgets_Class\Store_Hours_Widget;
 }
 
 /**

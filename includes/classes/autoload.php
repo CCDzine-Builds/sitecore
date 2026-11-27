@@ -292,7 +292,8 @@ function widgets() {
 
 	$classes = [
 		ns( 'Widgets', 'Add_Widget' )    => f( 'widgets', 'add-widget.php' ),
-		ns( 'Widgets', 'Sample_Widget' ) => f( 'widgets', 'sample-widget.php' )
+		ns( 'Widgets', 'Map_Embed_Widget' ) => f( 'widgets', 'map-embed-widget.php' ),
+		ns( 'Widgets', 'Store_Hours_Widget' ) => f( 'widgets', 'store-hours-widget.php' )
 	];
 	spl_autoload_register(
 		function ( string $class ) use ( $classes ) {
