@@ -95,7 +95,7 @@ class Store_Hours_Widget extends Add_Widget {
 				'title'   => ''
 			]
 		);
-		$instance['title']   = sanitize_text_field( $new_instance['title'] );
+		$instance['title'] = sanitize_text_field( $new_instance['title'] );
 
 		return $instance;
 	}

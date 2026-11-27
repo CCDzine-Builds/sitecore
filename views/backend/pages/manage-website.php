@@ -15,15 +15,5 @@ $page = new Admin\Manage_Website_Page;
 
 ?>
 <div class="wrap manage-website">
-
-	<?php
-	printf(
-		'<h1>%s</h1>',
-		$page->heading()
-	);
-
-	echo $page->description();
-	echo $page->page_content();
-
-	?>
+	<?php echo $page->page_content(); ?>
 </div>

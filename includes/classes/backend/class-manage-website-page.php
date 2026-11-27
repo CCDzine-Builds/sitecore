@@ -1,6 +1,6 @@
 <?php
 /**
- * Add Manage Website page
+ * Website management page
  *
  * @package    Totem
  * @subpackage Classes
@@ -26,33 +26,19 @@ class Manage_Website_Page extends Add_Page {
 	 */
 	public function __construct() {
 
-		if ( current_user_can( 'edit_others_posts' ) ) {
-			$page_title  = __( 'Help Managing This Website', 'totem' );
-			$menu_title  = __( 'Manage Website', 'totem' );
-			$description = __( 'This page provides you with help managing this website.' );
-		} else {
-			$page_title  = __( 'Help Using This Website', 'totem' );
-			$menu_title  = __( 'Website Help', 'totem' );
-			$description = __( 'This page provides you with help using this website.' );
-		}
-
 		$labels = [
-			'page_title'  => $page_title,
-			'menu_title'  => $menu_title,
-			'description' => $description
+			'page_title'  => __( 'Help Managing This Website', 'totem' ),
+			'menu_title'  => __( 'Manage Website', 'totem' ),
+			'description' => __( 'This page provides you with help managing this website.', 'totem' )
 		];
 
 		$options = [
-			'acf' => [
-				'acf_page'   => true,
-				'capability' => 'hide_publish_metabox', // Dummy capability.
-			],
-			'capability'  => 'read',
+			'acf'         => true,
+			'capability'  => 'manage_options',
 			'menu_slug'   => 'manage-website',
 			'parent_slug' => 'index.php',
 			'icon_url'    => 'dashicons-welcome-learn-more',
-			'position'    => 1,
-			'screen_options' => false,
+			'position'    => 1
 		];
 
 		parent :: __construct(
@@ -63,55 +49,29 @@ class Manage_Website_Page extends Add_Page {
 	}
 
 	/**
-	 * Callback function
+	 * Field group key
+	 *
+	 * The key value in the `acf_add_local_field_group()` array.
+	 * Also used for field group action links.
 	 *
 	 * @since  1.0.0
-	 * @access public
-	 * @return void
+	 * @access protected
+	 * @return string Returns the field group key.
 	 */
-	public function content_callback() {
-		include_once TMG_PATH . 'views/backend/pages/manage-website.php';
+	protected function local_field_group_key() {
+		return 'group_6408c44b12845';
 	}
 
 	/**
-	 * Page content
+	 * Field group actions
+	 *
+	 * Markup of the group actions field.
 	 *
 	 * @since  1.0.0
-	 * @access public
-	 * @return void
+	 * @access protected
+	 * @return string Returns the field markup.
 	 */
-	public function page_content() {
-
-		if ( current_user_can( 'develop' ) ) {
-			$page_message = sprintf(
-				'<h2 style="padding: 0;">%s</h2>',
-				__( 'Developer Notice', 'totem' )
-			);
-			$page_message .= sprintf(
-				'<p>%s</p>',
-				__( 'This Advanced Custom Fields message field is added via the <code>ACF_Manage_Site</code> class. It is provided as demonstration of adding a field group from the <code>acf_field_groups()</code> method.', 'totem' )
-			);
-		} elseif ( current_user_can( 'manage_options' ) ) {
-			$page_message = sprintf(
-				'<h2 style="padding: 0;">%s</h2>',
-				__( 'Administrator Notice', 'totem' )
-			);
-			$page_message .= sprintf(
-				'<p>%s</p>',
-				__( 'This is a sample page to demonstrate adding a page. Have your website developer add to this page or remove it.', 'totem' )
-			);
-		} else {
-			$page_message = sprintf(
-				'<h2 style="padding: 0;">%s</h2>',
-				__( 'Nothing to See', 'totem' )
-			);
-			$page_message .= sprintf(
-				'<p>%s</p>',
-				__( 'Sorry, this is a sample page to demonstrate adding a page.', 'totem' )
-			);
-		}
-		return $page_message;
-	}
+	protected function field_group_actions() {}
 
 	/**
 	 * Field groups
@@ -128,7 +88,7 @@ class Manage_Website_Page extends Add_Page {
 
 			acf_add_local_field_group( [
 				'key'    => 'group_6408c44b12845',
-				'title'  => __( 'Manage Website', 'totem' ),
+				'title'  => __( 'Manage Website', 'sitecore' ),
 				'fields' => [
 					[
 						'key'               => 'field_6408c48bfd582',
@@ -136,7 +96,7 @@ class Manage_Website_Page extends Add_Page {
 						'name'              => '',
 						'aria-label'        => '',
 						'type'              => 'message',
-						'instructions'      => __( '', 'totem' ),
+						'instructions'      => __( '', 'sitecore' ),
 						'required'          => 0,
 						'conditional_logic' => 0,
 						'wrapper'           => [
@@ -144,7 +104,7 @@ class Manage_Website_Page extends Add_Page {
 							'class' => '',
 							'id'    => '',
 						],
-						'message'   => $this->page_content(),
+						'message'   => '',
 						'new_lines' => false,
 						'esc_html'  => 0,
 					],
@@ -165,7 +125,7 @@ class Manage_Website_Page extends Add_Page {
 				'instruction_placement' => 'label',
 				'hide_on_screen'        => '',
 				'active'                => true,
-				'description'           => __( '', 'totem' ),
+				'description'           => __( '', 'sitecore' ),
 				'show_in_rest'          => 0
 			] );
 

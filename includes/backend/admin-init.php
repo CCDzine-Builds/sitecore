@@ -131,6 +131,9 @@ function setup() {
  */
 function classes() {
 
+	$manage = new Classes\Admin\Manage_Website_Page;
+	$manage->add_page();
+
 	$menu = new Classes\Admin\Totem_Menu_Page;
 	$menu->add_page();
 
