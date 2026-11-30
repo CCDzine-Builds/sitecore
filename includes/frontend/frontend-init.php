@@ -120,6 +120,7 @@ function remove_versions( $src ) {
 
 function scripts_styles() {
 
+	wp_enqueue_style( 'tmg-frontend', TMG_URL . 'assets/css/frontend.css', [], null, 'screen' );
 	wp_enqueue_style( 'tmg-lightbox', TMG_URL . 'assets/css/lightbox.css', [], null, 'screen' );
 	wp_enqueue_script( 'tmg-lightbox', TMG_URL . 'assets/js/lightbox.js', [ 'jquery' ], null, true );
 }

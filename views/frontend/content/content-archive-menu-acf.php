@@ -56,15 +56,10 @@ if ( has_excerpt( get_the_ID() ) && ! ctype_space( $post_excerpt ) ) {
 			</figure>
 		</a>
 		<?php endif; ?>
-		<?php
-		printf(
-			'<p class="menu-link"><a class="button" href="%s">%s</a></p>',
-			get_permalink( get_the_ID() ),
-			__( 'Details', 'totem' )
-		); ?>
 	</div>
 
 	<div class="menu-list-description">
+		<h2 class="entry-title"><a href="<?php the_permalink( get_the_ID() ); ?>"><?php echo get_the_title( get_the_ID() ) ?></a></h2>
 		<p class="menu-description"><?php echo wp_trim_words( $desc, 55, '&hellip;' ); ?></p>
 	</div>
 </div>
