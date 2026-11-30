@@ -469,7 +469,7 @@ class Content_Filter {
 		}
 
 		// Return the modified or unmodified content.
-		return $content;
+		return wpautop( $content, true );
 	}
 
 	/**
