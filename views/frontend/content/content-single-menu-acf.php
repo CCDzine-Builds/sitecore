@@ -10,7 +10,6 @@
 
 // Get ACF fields.
 $desc    = get_field( 'menu_description', get_the_ID() );
-$period  = get_field( 'menu_period', get_the_ID() );
 $gallery = get_field( 'menu_gallery', get_the_ID() );
 
 // Image size with filter so themes can use a custom size.
@@ -31,152 +30,6 @@ $image   = wp_get_attachment_image(
 		'loading' => false
 	]
 );
-
-/**
- * Menu service time(s)
- */
-$served = null;
-
-// Served all day, every day.
-if ( 'all_every' == $period ) {
-	$served = sprintf(
-		'<p class="menu-service"><span class="label menu-label menu-singular-label">%s</span> %s</p>',
-		__( 'Served:', 'totem' ),
-		__( 'All Day', 'totem' )
-	);
-
-} elseif ( 'all_day' == $period ) {
-
-	$days = get_field( 'menu_all_day_specific' );
-
-	if ( $days ) {
-		$day_served = [];
-		foreach ( $days as $day ) {
-			$day_served[] = $day['label'];
-		}
-
-		$served = sprintf(
-			'<p class="menu-service"><span class="label menu-label menu-singular-label">%s</span> %s</p>',
-			__( 'Served All Day:', 'totem' ),
-			join( ', ', $day_served )
-		);
-	}
-
-} elseif ( 'fixed' == $period ) {
-
-	$times = get_field( 'menu_service_times' );
-
-	if ( $times ) {
-		$served = '<ul class="menu-service-list">';
-		foreach ( $times as $time ) {
-
-			$open_time  = $time['menu_start_opening'];
-			$close_time = $time['menu_end_closing'];
-
-			// If start at opening, end at closing.
-			if ( $open_time && $close_time ) {
-				$served .= sprintf(
-					__( '<li><span class="label menu-label menu-singular-label">%s:</span> %s - %s</li>', 'totem' ),
-					$time['menu_time_description'],
-					__( 'Opening Time', 'totem' ),
-					__( 'Closing Time', 'totem' )
-				);
-
-			// If start at opening, end specific time.
-			} elseif ( $open_time && ! $close_time ) {
-				$served .= sprintf(
-					__( '<li><span class="label menu-label menu-singular-label">%s:</span> %s - %s</li>', 'totem' ),
-					$time['menu_time_description'],
-					__( 'Opening Time', 'totem' ),
-					$time['menu_time_end']
-				);
-
-			// If start at a specific time, end closing time.
-			} elseif ( ! $open_time && $close_time ) {
-				$served .= sprintf(
-					__( '<li><span class="label menu-label menu-singular-label">%s:</span> %s - %s</li>', 'totem' ),
-					$time['menu_time_description'],
-					$time['menu_time_start'],
-					__( 'Closing Time', 'totem' )
-				);
-
-			// Start and end at specific times.
-			} else {
-				$served .= sprintf(
-					__( '<li><span class="label menu-label menu-singular-label">%s:</span> %s - %s</li>', 'totem' ),
-					$time['menu_time_description'],
-					$time['menu_time_start'],
-					$time['menu_time_end']
-				);
-			}
-		}
-		$served .= '</ul>';
-	}
-
-} elseif ( 'special' == $period ) {
-
-	$served = sprintf(
-		'<p class="menu-service"><span class="label menu-label menu-singular-label">%s</span></p>',
-		__( 'Occasions Served:', 'totem' )
-	);
-
-	if ( have_rows( 'menu_occasions' ) ) :
-		$served .= '<ul class="menu-service-list">';
-		while ( have_rows( 'menu_occasions' ) ) : the_row();
-
-			$get_date   = get_sub_field( 'occasion_date' );
-			$time_start = get_sub_field( 'menu_time_start' );
-			$time_end   = get_sub_field( 'menu_time_end' );
-
-			// If only one day is selected.
-			if ( $get_date && $get_date['start'] && ! $get_date['end'] ) {
-				$date = sprintf(
-					' <br /><date>%s</date>',
-					$get_date['start']
-				);
-
-			// If a date range is selected.
-			} elseif ( $get_date && $get_date['start'] && $get_date['end'] ) {
-				$date = sprintf(
-					' <br /><date>%s</date> - <date>%s</date>',
-					$get_date['start'],
-					$get_date['end']
-				);
-			} else {
-				$date = null;
-			}
-
-			// If start and end times.
-			if ( $time_start && $time_end ) {
-				$times = sprintf(
-					' <br /><time>%s</time> - <time>%s</time>',
-					$time_start,
-					$time_end
-				);
-
-			// If just a start time.
-			} elseif ( $time_start ) {
-				$times = sprintf(
-					' <br />%s <time>%s</time>',
-					__( 'Starting', 'totem' ),
-					$time_start
-				);
-			} else {
-				$times = null;
-			}
-
-			$served .= sprintf(
-				__( '<li><span class="label menu-label menu-singular-label">%s</span>%s%s</li>', 'totem' ),
-				get_sub_field( 'occasion_name' ),
-				$date,
-				$times
-			);
-
-		endwhile;
-		$served .= '</ul>';
-	endif;
-
-}
 
 // Other menus query post status by user capability, editor or greater.
 if ( is_user_logged_in() && current_user_can( 'edit_others_pages' ) ) {
@@ -231,79 +84,8 @@ if ( ! $no_featured && ( has_post_thumbnail() || $gallery ) ) {
 ?>
 <div id="menu-<?php echo get_the_ID(); ?>" class="menu-content menu-singular-content <?php echo $layout; ?>">
 	<div class="menu-details">
-		<?php echo $served; ?>
 		<?php echo $desc; ?>
 	</div>
-	<?php
-
-	if ( $gallery && ! $no_featured ) :
-
-		$gallery_size  = apply_filters( 'tmg_menu_item_gallery_size', 'large' );
-		$carousel_size = apply_filters( 'tmg_menu_item_carousel_size', 'thumbnail' );
-
-	?>
-	<div><!-- Wrapper for StickyKit. -->
-		<div id="menu-gallery" class="menu-gallery">
-
-			<div class="slider image-gallery menu-image-gallery">
-			<?php foreach( $gallery as $image ) : ?>
-				<a href="<?php echo esc_url( $image['url'] ); ?>" data-fancybox="gallery" data-caption="<?php echo $image['caption']; ?>">
-				<figure>
-					<img src="<?php echo esc_url( $image['sizes'][$gallery_size] ); ?>" alt="<?php echo esc_attr( $image['alt'] ); ?>" description="<?php echo $image['caption']; ?>" />
-					<figcaption><?php echo $image['caption']; ?></figcaption>
-				</figure>
-				</a>
-			<?php endforeach; ?>
-			</div>
-
-			<?php if ( 1 < count( $gallery ) ) : ?>
-			<div class="slider image-carousel menu-image-carousel">
-			<?php foreach( $gallery as $image ) : ?>
-				<img src="<?php echo esc_url( $image['sizes'][$carousel_size] ); ?>" alt="<?php echo esc_attr( $image['alt'] ); ?>" description="<?php echo $image['caption']; ?>" />
-			<?php endforeach; ?>
-			</div>
-			<?php endif; ?>
-
-			<script>
-			jQuery(document).ready( function($) {
-				$( '.menu-image-gallery' ).slick( {
-					adaptiveHeight : false,
-					slidesToShow : 1,
-					slidesToScroll : 1,
-					autoplay: true,
-					autoplaySpeed: 3000,
-					arrows : false,
-					fade : true,
-					asNavFor : '.menu-image-carousel'
-				} );
-				$( '.menu-image-carousel' ).slick( {
-					slidesToShow : 4,
-					slidesToScroll : 1,
-					asNavFor : '.menu-image-gallery',
-					arrows : false,
-					dots : true,
-					pauseOnDotsHover : true,
-					centerMode : false,
-					focusOnSelect : true
-				} );
-			});
-			</script>
-		</div>
-	</div>
-	<?php
-
-	elseif ( has_post_thumbnail() && ! $no_featured ) :
-
-	?>
-	<div><!-- Wrapper for StickyKit. -->
-		<div id="menu-featured-image" class="menu-featured-image">
-			<figure class="wp-caption menu-singular-image">
-				<?php echo $image;  ?>
-				<figcaption class="wp-caption-text menu-singular-caption-text"><?php echo wp_get_attachment_caption( get_post_thumbnail_id( get_the_ID() ) ); ?></figcaption>
-			</figure>
-		</div>
-	</div>
-	<?php endif; ?>
 </div>
 <?php
 
@@ -315,13 +97,6 @@ if ( ! $no_featured && ( has_post_thumbnail() || $gallery ) ) {
 if ( ! empty( $menu_items ) ) :
 
 ?>
-
-<?php printf(
-	'<h3 class="menu-page-menu_items-heading">%s %s</h3>',
-	get_the_title( get_the_ID() ),
-	__( 'Menu', 'totem' )
-); ?>
-
 <div class="content-loop archive-loop menu_item-archive-loop">
 	<?php foreach ( $menu_items as $item ) :
 
@@ -375,17 +150,10 @@ if ( ! empty( $menu_items ) ) :
 					<a href="<?php the_permalink( $item->ID ); ?>">
 						<figure class="wp-caption menu-item-archive-image">
 							<?php echo $image; ?>
-							<figcaption class="wp-caption-text figcaption-maybe-hide menu-item-archive-caption-text"><?php echo wp_get_attachment_caption( get_post_thumbnail_id( $item->ID ) ); ?></figcaption>
+							<figcaption class="wp-caption-text screen-reader-text menu-item-archive-caption-text"><?php echo wp_get_attachment_caption( get_post_thumbnail_id( $item->ID ) ); ?></figcaption>
 						</figure>
 					</a>
 					<?php endif; ?>
-
-					<?php
-					printf(
-						'<p class="menu-item-link"><a class="button" href="%s">%s</a></p>',
-						get_permalink( $item->ID ),
-						__( 'Details', 'totem' )
-					); ?>
 				</div>
 
 				<div class="menu-item-list-description">
@@ -474,30 +242,3 @@ do_action( 'tmg/after_other_menus' );
 
 endif; // $menus->have_posts()
 wp_reset_postdata();
-
-?>
-<script>
-jQuery(document).ready( function($) {
-
-	$( '#menu-gallery, #menu-featured-image' ).stick_in_parent({
-		offset_top   : 120,
-		recalc_every : 1
-	});
-
-	$(window).resize( function() {
-
-		var windowSize = $(window).width();
-
-		if ( windowSize <= 768 ) {
-			$( '#menu-gallery, #menu-featured-image' ).trigger( 'sticky_kit:detach' ).css( 'position', 'relative' );
-		}
-
-		if ( windowSize > 768 ) {
-			$( '#menu-gallery, #menu-featured-image' ).stick_in_parent({
-				offset_top   : 120,
-				recalc_every : 1
-			});
-		}
-	});
-});
-</script>
