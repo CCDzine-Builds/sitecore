@@ -137,14 +137,6 @@ function classes() {
 	$menu = new Classes\Admin\Totem_Menu_Page;
 	$menu->add_page();
 
-	if (
-		get_option( 'enable_custom_dashboard', false ) &&
-		Compat\acf_pro_ready()
-	) {
-		$dashboard_acf = new Classes\Admin\Dashboard_Tabs_ACF;
-		$dashboard_acf->add_page();
-	}
-
 	if ( get_option( 'enable_sample_files', false ) ) {
 		$manage         = new Classes\Admin\Manage_Website_Page;
 		$sample         = new Classes\Admin\Sample_Page;

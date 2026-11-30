@@ -93,9 +93,6 @@ function setup() {
  */
 function classes() {
 
-	$admin_type = new Core_Class\Register_Admin;
-	$admin_type->add_type();
-
 	$menu_type = new Core_Class\Register_Menu;
 	$menu_type->add_type();
 
