@@ -114,7 +114,7 @@ class Register_Menu_Item extends Register_Type {
 	public function rewrite() {
 
 		$rewrite = [
-			'slug'       => 'menu-item',
+			'slug'       => 'menu-items',
 			'with_front' => true,
 			'feeds'      => true,
 			'pages'      => true
