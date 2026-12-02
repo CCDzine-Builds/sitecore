@@ -38,8 +38,8 @@ class Register_Menu_Item extends Register_Type {
 			'description' => '',
 			'menu_icon'   => 'dashicons-drumstick',
 			'excerpt_mb'  => [
-				'title'       => __( 'Describe This Menu Item', 'totem' ),
-				'description' => __( 'Add a brief description of this content.', 'totem' )
+				'title'       => __( 'Brief Description', 'totem' ),
+				'description' => __( 'This will appear as the meta data description for search engines and may display in pages, depending on the active theme.', 'totem' )
 			]
 		];
 
@@ -178,21 +178,7 @@ class Register_Menu_Item extends Register_Type {
 	 */
 	protected function template() {
 
-		$template = [
-			[
-				'core/heading',
-				[
-					'level'       => 2,
-					'placeholder' => __( 'Sample Heading', 'totem' )
-				]
-			],
-			[
-				'core/paragraph',
-				[
-					'placeholder' => __( 'This is a sample paragraph included by the template() method in the class that registers this post type.', 'totem' )
-				]
-			],
-		];
+		$template = [];
 		return $template;
 	}
 }
