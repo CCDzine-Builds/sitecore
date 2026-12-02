@@ -180,10 +180,10 @@ if ( ! empty( $menu_items ) ) :
 
 								?>
 								<li>
-								<?php if ( $price_desc ) : ?>
-									<span class="menu-item-price-desc"><?php echo $price_desc . ': '; ?></span>
-								<?php endif; ?>
 									<span class="menu-item-price"><?php echo '$' . $price['menu_item_price']; ?></span>
+									<?php if ( $price_desc ) : ?>
+									<span class="menu-item-price-desc"><?php echo $price_desc; ?></span>
+									<?php endif; ?>
 								</li>
 							<?php endforeach; ?>
 							</ul>

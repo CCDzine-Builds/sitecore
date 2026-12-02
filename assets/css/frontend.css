@@ -58,3 +58,13 @@
   gap: 2rem;
   margin-top: 2rem;
 }
+@media (max-width: 768px) {
+  .menu-item-options {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .menu-item-options {
+    display: block;
+  }
+}
