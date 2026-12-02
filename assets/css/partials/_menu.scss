@@ -52,3 +52,24 @@
 		margin: 0;
 	}
 }
+
+.menu-item-details {
+	display: flex;
+	flex-direction: row-reverse;
+	gap: 2rem 1.5rem;
+}
+
+.menu-item-prices {
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+}
+
+.menu-item-options {
+	display: grid;
+	grid-template-columns: repeat( 3, 1fr );
+	gap: 2rem;
+	margin-top: 2rem;
+}

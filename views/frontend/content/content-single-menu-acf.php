@@ -84,6 +84,7 @@ if ( ! $no_featured && ( has_post_thumbnail() || $gallery ) ) {
 ?>
 <div id="menu-<?php echo get_the_ID(); ?>" class="menu-content menu-singular-content <?php echo $layout; ?>">
 	<div class="menu-details">
+		<h1><?php echo get_the_title( get_the_ID() ); ?></h1>
 		<?php echo $desc; ?>
 	</div>
 </div>
@@ -97,7 +98,7 @@ if ( ! $no_featured && ( has_post_thumbnail() || $gallery ) ) {
 if ( ! empty( $menu_items ) ) :
 
 ?>
-<div class="content-loop archive-loop menu_item-archive-loop">
+<div class="content-loop archive-loop menu-archive-loop">
 	<?php foreach ( $menu_items as $item ) :
 
 	// Check for the large thumbnail image size.
@@ -139,26 +140,25 @@ if ( ! empty( $menu_items ) ) :
 	?>
 	<article id="post-<?php echo $item->ID; ?>" <?php post_class( $item->ID ); ?> role="article">
 
-		<header class="entry-header">
-			<h2 class="entry-title"><a href="<?php echo get_permalink( $item->ID ); ?>"><?php echo get_the_title( $item->ID ); ?></a></h2>
-		</header>
-
 		<div class="entry-content" itemprop="articleBody">
-			<div class="menu-item-content menu-item-list-content">
-				<div class="menu-item-list-image-link">
-					<?php if ( has_post_thumbnail( $item->ID ) ) : ?>
+			<div class="menu-item-content menu-list-content">
+
+				<?php if ( has_post_thumbnail( $item->ID ) ) : ?>
+				<div class="menu-item-list-image">
 					<a href="<?php the_permalink( $item->ID ); ?>">
-						<figure class="wp-caption menu-item-archive-image">
+						<figure class="menu-archive-image">
 							<?php echo $image; ?>
 							<figcaption class="wp-caption-text screen-reader-text menu-item-archive-caption-text"><?php echo wp_get_attachment_caption( get_post_thumbnail_id( $item->ID ) ); ?></figcaption>
 						</figure>
 					</a>
-					<?php endif; ?>
 				</div>
+				<?php endif; ?>
 
 				<div class="menu-item-list-description">
-					<p class="menu-item-description"><?php echo wp_trim_words( $item_desc, 30, '&hellip;' ); ?></p>
-
+					<header class="menu-item-header">
+						<h2 class="menu-item-title single-menu-title"><a href="<?php echo get_permalink( $item->ID ); ?>"><?php echo get_the_title( $item->ID ); ?></a></h2>
+						<p class="menu-item-description single-menu-description"><?php echo wp_trim_words( $item_desc, 30, '&hellip;' ); ?></p>
+					</header>
 					<?php
 
 					// Item prices.
@@ -172,7 +172,7 @@ if ( ! empty( $menu_items ) ) :
 							$price_class   = 'single-price';
 						}
 						?>
-						<div class="menu-item-prices <?php echo $price_class; ?>">
+						<div class="menu-item-prices single-menu-prices <?php echo $price_class; ?>">
 							<ul>
 							<?php
 							foreach ( $prices as $price ) :
