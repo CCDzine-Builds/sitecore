@@ -11,6 +11,10 @@
  * @since      1.0.0
  */
 
+if ( ! function_exists( 'get_field' ) ) {
+	return;
+}
+
 // Widget instance data.
 $title   = $this->front_title( $instance );
 $options = $this->options();
