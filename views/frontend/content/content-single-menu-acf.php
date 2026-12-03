@@ -159,86 +159,10 @@ if ( ! empty( $menu_items ) ) :
 						<h2 class="menu-item-title single-menu-title"><a href="<?php echo get_permalink( $item->ID ); ?>"><?php echo get_the_title( $item->ID ); ?></a></h2>
 						<p class="menu-item-description single-menu-description"><?php echo wp_trim_words( $item_desc, 30, '&hellip;' ); ?></p>
 					</header>
-					<?php
-
-					// Item prices.
-					$prices = get_field( 'menu_item_prices', $item->ID );
-					if ( $prices ) :
-
-						$prices_count = count( $prices );
-						if ( $prices_count > 1 ) {
-							$price_class   = 'multiple-prices';
-						} else {
-							$price_class   = 'single-price';
-						}
-						?>
-						<div class="menu-item-prices single-menu-prices <?php echo $price_class; ?>">
-							<ul>
-							<?php
-							foreach ( $prices as $price ) :
-								$price_desc = $price['menu_item_price_desc'];
-
-								?>
-								<li>
-									<span class="menu-item-price"><?php echo '$' . $price['menu_item_price']; ?></span>
-									<?php if ( $price_desc ) : ?>
-									<span class="menu-item-price-desc"><?php echo $price_desc; ?></span>
-									<?php endif; ?>
-								</li>
-							<?php endforeach; ?>
-							</ul>
-						</div>
-					<?php endif; ?>
 				</div>
 			</div>
 		</div>
 	</article>
 	<?php endforeach; ?>
 </div>
-<?php else : echo ''; endif; ?>
-
-<?php
-
-// Other menus section.
-if ( $menus->have_posts() ) :
-
-do_action( 'tmg/before_other_menus' );
-?>
-<section class="other-menus other-menus-singular">
-
-	<h3><?php _e( 'Other Menus', 'totem' ); ?></h3>
-
-	<ul>
-	<?php while ( $menus->have_posts() ) : $menus->the_post();
-
-	if ( has_post_thumbnail() ) {
-
-		if ( has_image_size( 'other-menu' ) ) {
-			$menus_size = 'other-menu';
-		} elseif ( has_image_size( 'medium-video' ) ) {
-			$menus_size = 'medium-video';
-		} else {
-			$menus_size = 'medium';
-		}
-		$menus_src = apply_filters( 'menus_menu_has_thumb_src', get_the_post_thumbnail_url( get_the_ID(), $menus_size ) );
-	} else {
-		$menus_src = apply_filters( 'menus_menu_no_thumb_src', TMG_URL . 'assets/images/menu-medium.jpg' );
-	}
-	?>
-		<li class="other-menu">
-			<a href="<?php the_permalink(); ?>">
-				<figure class="wp-caption other-menu-figure">
-					<img src="<?php echo $menus_src; ?>" alt="<?php echo wp_strip_all_tags( get_the_title(), true ); ?>" />
-					<figcaption class="wp-caption-text other-menu-caption-text"><?php the_title(); ?></figcaption>
-				</figure>
-			</a>
-		</li>
-	<?php endwhile; ?>
-	</ul>
-</section><!-- .other-menus -->
-<?php
-
-do_action( 'tmg/after_other_menus' );
-
-endif; // $menus->have_posts()
-wp_reset_postdata();
+<?php endif;
