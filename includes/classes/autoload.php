@@ -270,7 +270,8 @@ function front() {
 		ns( 'Front', 'Content_Filter' ) => f( 'frontend', 'content-filter.php' ),
 		ns( 'Front', 'Content_Sample' ) => f( 'frontend', 'content-sample.php' ),
 		ns( 'Front', 'Content_Menu' ) => f( 'frontend', 'content-menu.php' ),
-		ns( 'Front', 'Content_Menu_Item' ) => f( 'frontend', 'content-menu-item.php' )
+		ns( 'Front', 'Content_Menu_Item' ) => f( 'frontend', 'content-menu-item.php' ),
+		ns( 'Front', 'Content_Rental' ) => f( 'frontend', 'content-rental.php' )
 	];
 	spl_autoload_register(
 		function ( string $class ) use ( $classes ) {

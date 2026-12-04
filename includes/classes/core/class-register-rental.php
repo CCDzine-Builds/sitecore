@@ -39,7 +39,7 @@ class Register_Rental extends Register_Type {
 			'menu_icon'   => 'dashicons-admin-home',
 			'excerpt_mb'  => [
 				'title'       => __( 'Describe This Rental', 'totem' ),
-				'description' => __( 'Add a brief description of this content.', 'totem' )
+				'description' => __( 'Add a brief description of this property for search engines.', 'totem' )
 			]
 		];
 

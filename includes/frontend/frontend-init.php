@@ -78,6 +78,7 @@ function classes() {
 
 	new Front_Class\Content_Menu;
 	new Front_Class\Content_Menu_Item;
+	new Front_Class\Content_Rental;
 
 	if ( get_option( 'enable_sample_files', false ) ) {
 		new Front_Class\Title_Sample;
