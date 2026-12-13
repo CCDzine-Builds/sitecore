@@ -1,0 +1,156 @@
+<?php
+/**
+ * Third-party code compatibility
+ *
+ * @package    Site_Core
+ * @subpackage Includes
+ * @category   Vendor
+ * @since      1.0.0
+ */
+
+namespace SiteCore\Compatibility;
+
+/**
+ * Execute functions
+ *
+ * @since  1.0.0
+ * @return void
+ */
+function setup() {
+
+	// Return namespaced function.
+	$ns = function( $function ) {
+		return __NAMESPACE__ . "\\$function";
+	};
+
+	// Disable Site Health in Dashboard Summary Widget plugin.
+	if ( get_option( 'disable_site_health', false ) ) {
+		add_action( 'init', function() {
+			add_filter( 'ds_show_health_link', '__return_false' );
+		} );
+	}
+
+	add_action( 'init', $ns( 'ds_acf_tools_link' ) );
+}
+
+/**
+ * Get pluggable path
+ *
+ * Used to check for the `is_user_logged_in` function.
+ */
+
+if ( ( function_exists( 'is_multisite' ) && ! is_multisite() ) && file_exists( ABSPATH . 'wp-includes/pluggable.php' ) ) {
+	include_once( ABSPATH . 'wp-includes/pluggable.php' );
+}
+
+/**
+ * Get plugins path
+ *
+ * Used to check for active plugins with the `is_plugin_active` function.
+ */
+if ( ! function_exists( 'is_plugin_active' ) ) {
+	if ( file_exists( ABSPATH . 'wp-admin/includes/plugin.php' ) ) {
+		include_once( ABSPATH . 'wp-admin/includes/plugin.php' );
+	}
+}
+
+// Stop here if the plugin functions file can not be accessed.
+if ( ! function_exists( 'is_plugin_active' ) ) {
+	return;
+}
+
+/**
+ * ACF is active
+ *
+ * Checks for the Advanced Custom Fields plugin.
+ *
+ * @since  1.0.0
+ * @return boolean Returns true if the plugin is installed & active.
+ */
+function active_acf() {
+
+	if ( is_plugin_active( 'advanced-custom-fields/acf.php' ) ||
+		is_plugin_active( 'applied-content-forms/acf.php' ) )
+	{
+		return true;
+	}
+	return false;
+}
+
+/**
+ * ACF PRO is active
+ *
+ * Checks for the Advanced Custom Fields PRO plugin
+ * and for the same core class bundled in this plugin.
+ *
+ * @since  1.0.0
+ * @return boolean Returns true if the plugin is installed & active.
+ */
+function active_acf_pro() {
+
+	if (
+		is_plugin_active( 'advanced-custom-fields-pro/acf.php' ) ||
+		is_plugin_active( 'applied-content-forms/acf.php' )
+	) {
+		return true;
+	}
+	return false;
+}
+
+/**
+ * ACF ready
+ *
+ * Returns true if ACF or ACF PRO is found.
+ *
+ * @since  1.0.0
+ * @return boolean Returns true if ACF is found.
+ */
+function acf_ready() {
+
+	// Return true if ready.
+	if ( active_acf() || active_acf_pro() ) {
+		return true;
+	}
+
+	// Otherwise return false.
+	return false;
+}
+
+/**
+ * ACF Pro ready
+ *
+ * Returns true if ACF PRO is found.
+ *
+ * @since  1.0.0
+ * @return boolean Returns true if ACF is found.
+ */
+function acf_pro_ready() {
+
+	// Return true if ready.
+	if ( active_acf_pro() ) {
+		return true;
+	}
+
+	// Otherwise return false.
+	return false;
+}
+
+/**
+ * Dashboard Summary Widget filters
+ *
+ * @link https://github.com/CCDzine-Builds/dashboard-summary
+ *
+ * @since  1.0.0
+ * @return boolean
+ */
+function ds_acf_tools_link() {
+
+	if ( ! is_plugin_active( 'dashboard-summary/dashboard-summary.php' ) ) {
+		return;
+	}
+
+	// Filters the link to the ACF tools page.
+	add_filter( 'ds_acf_link_tools', function() {
+		return 'tools.php?page=acf-tools';
+	} );
+}
