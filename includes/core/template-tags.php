@@ -76,3 +76,31 @@ function site_logo( $html = null ) {
 	// Return the logo markup or null.
 	return apply_filters( 'scp_site_logo', $html );
 }
+
+/**
+ * SVG icon
+ *
+ * @since  1.0.0
+ * @param  string $file Name of the SVG file.
+ * @return array
+ */
+function icon( $filename = '', $wrap = false, $class = '' ) {
+
+	$exists = file_exists( sprintf(
+		SCP_PATH . 'assets/svg/%s.svg',
+		$filename
+	) );
+	if ( ! empty( $filename ) && $exists ) {
+
+		if ( true == $wrap ) {
+			return sprintf(
+				'<span class="svg-icon %s">%s</span>',
+				$class,
+				file_get_contents( SCP_PATH . "assets/svg/{$filename}.svg" )
+			);
+		} else {
+			return file_get_contents( SCP_PATH . "assets/svg/{$filename}.svg" );
+		}
+	}
+	return '';
+}
