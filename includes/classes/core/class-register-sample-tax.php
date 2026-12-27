@@ -39,7 +39,8 @@ class Register_Sample_Tax extends Register_Tax {
 		$labels = [
 			'singular'    => __( 'sample tax', 'sitecore' ),
 			'plural'      => __( 'sample taxes', 'sitecore' ),
-			'description' => __( 'A sample taxonomy for the sample post type.', 'sitecore' )
+			'description' => __( 'A sample taxonomy for the sample post type.', 'sitecore' ),
+			'menu_icon'   => 'dashicons-index-card'
 		];
 
 		$options = [

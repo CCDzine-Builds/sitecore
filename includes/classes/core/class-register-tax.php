@@ -196,6 +196,7 @@ class Register_Tax {
 			'name'                       => __( ucwords( $this->tax_labels['plural'] ), 'sitecore' ),
 			'singular_name'              => __( ucwords( $this->tax_labels['singular'] ), 'sitecore' ),
 			'menu_name'                  => __( ucwords( $this->tax_labels['plural'] ), 'sitecore' ),
+			'menu_icon'                  => $this->tax_labels['menu_icon'],
 			'all_items'                  => __( 'All ' . ucwords( $this->tax_labels['plural'] ), 'sitecore' ),
 			'edit_item'                  => __( 'Edit ' . ucwords( $this->tax_labels['singular'] ), 'sitecore' ),
 			'view_item'                  => __( 'View ' . ucwords( $this->tax_labels['singular'] ), 'sitecore' ),
