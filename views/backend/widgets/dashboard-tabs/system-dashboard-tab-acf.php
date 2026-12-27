@@ -29,7 +29,13 @@ if ( is_classicpress() ) {
 	$database_icon = 'dashicons-database';
 }
 
-$edit_options  = 'options.php';
+$edit_options = 'options.php';
+if ( is_plugin_active( 'applied-content-forms/acf.php' ) ) {
+	$acf_options = acf()->settings['options_editor'];
+	if ( $acf_options ) {
+		$edit_options = 'tools.php?page=acfe-options';
+	}
+}
 
 ?>
 <div id="system" class="tab-content dashboard-panel-content dashboard-content-system" style="display: none;">

@@ -400,8 +400,12 @@ function custom_post_types_query() {
  */
 function public_post_types_query() {
 
-	// Add attachment post type.
-	$builtin = [ 'post', 'page', 'attachment' ];
+	// Built-in post types.
+	if ( get_option( 'remove_blog' ) ) {
+		$builtin = [ 'page', 'attachment' ];
+	} else {
+		$builtin = [ 'post', 'page', 'attachment' ];
+	}
 
 	// Custom post types query.
 	$custom = custom_post_types_query();
@@ -574,7 +578,13 @@ function taxonomies_list() {
 
 			// Conditional icon markup.
 			$icon = '';
-			if ( 'post_tag' == $taxonomy->name ) {
+			if ( isset( $taxonomy->labels->menu_icon ) ) {
+				$icon = sprintf(
+					'<icon class="dashicons %s tmg-icon-%s"></icon>',
+					$taxonomy->labels->menu_icon,
+					$taxonomy->name
+				);
+			} elseif ( 'post_tag' == $taxonomy->name ) {
 				$icon = sprintf(
 					'<icon class="dashicons dashicons-tag scp-icon-%s"></icon>',
 					$taxonomy->name
