@@ -128,7 +128,7 @@ function description() {
 	$site_desc = wp_strip_all_tags( get_bloginfo( 'description' ) );
 
 	// Get options.
-	$blog_desc = get_option( 'meta_description_blog_index', '' );
+	$blog_desc = '';
 
 	// Get the manual excerpt from the metabox.
 	$manual_excerpt = '';
@@ -182,14 +182,7 @@ function description() {
 
 	} elseif ( 'page' == get_option( 'show_on_front' ) && is_front_page() ) {
 
-		if (
-			'excerpt' === get_option( 'meta_description_front_page' ) &&
-			has_excerpt( get_option( 'page_on_front' ) ) &&
-			! ctype_space( $manual_excerpt )
-		) {
-			$description = wp_strip_all_tags( $manual_excerpt );
-
-		} elseif ( ! empty( $site_desc ) && ! ctype_space( $site_desc ) ) {
+		if ( ! empty( $site_desc ) && ! ctype_space( $site_desc ) ) {
 			$description = $site_desc;
 		}
 
@@ -451,7 +444,7 @@ function post_genre() {
 function get_keywords() {
 
 	// Get the content of the keywords option.
-	$option = get_option( 'meta_site_keywords', '' );
+	$option = '';
 
 	// Return an empty string if the option is empty or only contains spaces.
 	if ( 0 == strlen( $option ) || ctype_space( $option ) ) {
@@ -533,8 +526,8 @@ function image() {
 	global $post;
 
 	$default_image = apply_filters( 'scp_default_meta_image_blog_index', '' );
-	$index_image   = get_option( 'meta_image_blog_index', '' );
-	$archive_image = get_option( 'meta_image_archive', '' );
+	$index_image   = '';
+	$archive_image = '';
 
 	if ( has_image_size( 'meta-image' ) ) {
 		$size = 'meta-image';
@@ -613,7 +606,7 @@ function copyright_default() {
  */
 function copyright() {
 
-	$option  = get_option( 'meta_site_copyright', '' );
+	$option  = '';
 	$default = copyright_default();
 
 	if ( ! empty( $option ) && ! ctype_space( $option ) ) {
