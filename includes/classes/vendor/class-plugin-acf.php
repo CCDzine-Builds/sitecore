@@ -1,6 +1,11 @@
 <?php
 /**
- * Advanced Custom Fields compatibility
+ * Compatibility with Applied Content Forms
+ * and Advanced Custom Fields
+ *
+ * This plugin was initially developed with deference to the
+ * Applied Content Forms plugin then looks for the
+ * Advanced Custom Fields plugin.
  *
  * @package    Site_Core
  * @subpackage Classes
@@ -27,12 +32,10 @@ class Plugin_ACF extends Plugin {
 	public function __construct() {
 
 		$paths = [
-			'bundled_dir'    => 'acf',
-			'bundled_file'   => 'acf.php',
-			'installed_dir'  => 'advanced-custom-fields',
-			'installed_file' => 'acf.php',
-			'upgrade_dir'    => 'advanced-custom-fields-pro',
-			'upgrade_file'   => 'acf.php'
+			'bundled_dir'    => SCP_FIELDS_PLUGIN['bundle']['dir'],
+			'bundled_file'   => SCP_FIELDS_PLUGIN['bundle']['file'],
+			'installed_dir'  => SCP_FIELDS_PLUGIN['install']['dir'],
+			'installed_file' => SCP_FIELDS_PLUGIN['install']['file']
 		];
 
 		parent :: __construct(
@@ -82,8 +85,9 @@ class Plugin_ACF extends Plugin {
 	/**
 	 * Plugin is active
 	 *
-	 * Check for the Applied Content Forms fork
-	 * of ACF Pro and adds to the assets URL filter.
+	 * Check for the Applied Content Forms fork of ACF Pro.
+	 * Returns true if the `ACF_APPLIED` constant is
+	 * defined and is true.
 	 *
 	 * @since  1.0.0
 	 * @access public
@@ -91,8 +95,8 @@ class Plugin_ACF extends Plugin {
 	 */
 	public function acf_is_active() {
 
-		$active = false;
-		if ( is_plugin_active( 'applied-content-forms/acf.php' ) ) {
+		$active  = false;
+		if ( defined( 'ACF_APPLIED' ) && ACF_APPLIED ) {
 			$active = true;
 		}
 		return $active;
@@ -202,7 +206,7 @@ class Plugin_ACF extends Plugin {
 	public function suffix( $suffix = '' ) {
 
 		// If ACF is active or included.
-		if ( $this->is_active() || class_exists( 'acf' ) ) {
+		if ( $this->is_active() ) {
 			$suffix = '-acf';
 		}
 

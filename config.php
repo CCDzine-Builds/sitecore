@@ -118,7 +118,7 @@ if ( ! min_php_version() ) {
 }
 
 /**
- * Constant: Plugin configuration.
+ * Constant: Plugin configuration
  *
  * @since 1.0.0
  * @var   array Plugin identification, support, settings.
@@ -301,4 +301,26 @@ if ( ! defined( 'SCP_ALLOW_CUSTOMIZER' ) ) {
  */
 if ( ! defined( 'SCP_ALLOW_ADMIN_COLOR_PICKER' ) ) {
 	define( 'SCP_ALLOW_ADMIN_COLOR_PICKER', SCP_CONFIG['color_picker'] );
+}
+
+/**
+ * Constant: Custom fields plugin
+ *
+ * Compatibility with Applied Content Forms
+ * and Advanced Custom Fields.
+ *
+ * @since 1.0.0
+ * @var   array Plugin directory and core file.
+ */
+if ( ! defined( 'SCP_FIELDS_PLUGIN' ) ) {
+	define( 'SCP_FIELDS_PLUGIN', [
+		'bundle'  => [
+			'dir'  => 'applied-content-forms',
+			'file' => 'acf.php'
+		],
+		'install' => [
+			'dir'  => 'applied-content-forms',
+			'file' => 'acf.php'
+		]
+	] );
 }

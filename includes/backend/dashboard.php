@@ -298,6 +298,9 @@ function dashboard_panel() {
 /**
  * Get the custom dashboard panel
  *
+ * Only uses the ACF template if the Dashboard Tabs
+ * option is enabled and at least one tab exists.
+ *
  * @since  1.0.0
  * @return void
  */
