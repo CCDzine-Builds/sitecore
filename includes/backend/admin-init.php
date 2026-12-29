@@ -272,7 +272,6 @@ function menu_order( $order ) {
 			'upload.php',
 			'edit.php',
 			'edit.php?post_type=page',
-			'custom-content',
 			$links,
 			'edit-comments.php',
 			'separator2'

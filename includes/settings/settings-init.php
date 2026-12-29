@@ -71,14 +71,7 @@ function admin_settings() {
  * @since  1.0.0
  * @return void
  */
-function content_settings() {
-
-	$sections = new Settings_Class\Settings_Sections_Content;
-	$page     = new Backend_Class\Content_Settings_Page;
-
-	$sections -> sections();
-	$page     -> add_page();
-}
+function content_settings() {}
 
 /**
  * Developer settings

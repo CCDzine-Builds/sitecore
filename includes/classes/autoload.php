@@ -110,7 +110,6 @@ function settings() {
 	$classes = [
 		ns( 'Settings', 'Settings_Sections' )                => f( 'settings', 'settings-sections.php' ),
 		ns( 'Settings', 'Settings_Sections_Sample' )         => f( 'settings', 'settings-sections-sample.php' ),
-		ns( 'Settings', 'Settings_Sections_Content' )        => f( 'settings', 'settings-sections-content.php' ),
 		ns( 'Settings', 'Settings_Sections_Admin' )          => f( 'settings', 'settings-sections-admin.php' ),
 		ns( 'Settings', 'Settings_Sections_Network_Admin' )  => f( 'settings', 'settings-sections-network-admin.php' ),
 		ns( 'Settings', 'Settings_Sections_Developer' )      => f( 'settings', 'settings-sections-developer.php' ),
@@ -238,7 +237,6 @@ function admin() {
 		ns( 'Admin', 'Admin_Settings_Page' )     => f( 'backend', 'admin-settings-page.php' ),
 		ns( 'Admin', 'Network_Admin_Settings_Page' ) => f( 'backend', 'network-admin-settings-page.php' ),
 		ns( 'Admin', 'Developer_Settings_Page' ) => f( 'backend', 'developer-settings-page.php' ),
-		ns( 'Admin', 'Content_Settings_Page' )   => f( 'backend', 'content-settings-page.php' ),
 		ns( 'Admin', 'Manage_Website_Page' )     => f( 'backend', 'manage-website-page.php' ),
 		ns( 'Admin', 'Sample_ACF_Options' )      => f( 'backend', 'sample-acf-options.php' ),
 		ns( 'Admin', 'Sample_ACF_Suboptions' )   => f( 'backend', 'sample-acf-suboptions.php' )
