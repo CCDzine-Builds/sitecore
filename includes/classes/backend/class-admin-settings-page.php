@@ -27,8 +27,8 @@ class Admin_Settings_Page extends Add_Page {
 	public function __construct() {
 
 		$labels = [
-			'page_title'  => __( 'Administration Settings', 'sitecore' ),
-			'menu_title'  => __( 'Admin', 'sitecore' ),
+			'page_title'  => __( 'Site Content & Admin', 'sitecore' ),
+			'menu_title'  => __( 'Content & Admin', 'sitecore' ),
 			'description' => __( 'Customize the content and user interfaces of administration pages.' )
 		];
 
@@ -36,7 +36,7 @@ class Admin_Settings_Page extends Add_Page {
 			'settings'      => true,
 			'menu_slug'     => 'options-admin',
 			'parent_slug'   => 'options-general.php',
-			'position'      => 35,
+			'position'      => 8,
 			'tabs_hashtags' => true
 		];
 
@@ -63,7 +63,6 @@ class Admin_Settings_Page extends Add_Page {
 			'capability' => 'manage_options',
 			'tab'        => __( 'Menu' ),
 			'heading'    => __( 'Admin Menu' ),
-			'icon'       => 'dashicons-menu-alt',
 			'content'    => '',
 			'callback'   => [ $this, 'menu_tab' ]
 		] );
@@ -73,9 +72,17 @@ class Admin_Settings_Page extends Add_Page {
 			'capability' => 'manage_options',
 			'tab'        => __( 'Dashboard' ),
 			'heading'    => __( 'User Dashboard' ),
-			'icon'       => 'dashicons-dashboard',
 			'content'    => '',
 			'callback'   => [ $this, 'dashboard_tab' ]
+		] );
+
+		$this->add_content_tab( [
+			'id'         => 'content',
+			'capability' => 'manage_options',
+			'tab'        => __( 'Content' ),
+			'heading'    => __( 'Site Content' ),
+			'content'    => '',
+			'callback'   => [ $this, 'content_tab' ]
 		] );
 
 		$this->add_content_tab( [
@@ -83,7 +90,6 @@ class Admin_Settings_Page extends Add_Page {
 			'capability' => 'manage_options',
 			'tab'        => __( 'Forms' ),
 			'heading'    => __( 'Form Options' ),
-			'icon'       => 'dashicons-editor-table',
 			'content'    => '',
 			'callback'   => [ $this, 'forms_tab' ]
 		] );
@@ -93,7 +99,6 @@ class Admin_Settings_Page extends Add_Page {
 			'capability' => 'manage_options',
 			'tab'        => __( 'Toolbar' ),
 			'heading'    => __( 'User Toolbar' ),
-			'icon'       => 'dashicons-admin-tools',
 			'content'    => '',
 			'callback'   => [ $this, 'toolbar_tab' ]
 		] );
@@ -111,7 +116,6 @@ class Admin_Settings_Page extends Add_Page {
 			'capability' => 'manage_options',
 			'tab'        => __( 'Header' ),
 			'heading'    => __( 'Admin Header' ),
-			'icon'       => 'dashicons-flag',
 			'content'    => '',
 			'callback'   => [ $this, 'header_tab' ]
 		] );
@@ -122,7 +126,6 @@ class Admin_Settings_Page extends Add_Page {
 			'capability' => 'manage_options',
 			'tab'        => __( 'Footer' ),
 			'heading'    => __( 'Admin Footer' ),
-			'icon'       => 'dashicons-editor-break',
 			'content'    => '',
 			'callback'   => [ $this, 'footer_tab' ]
 		] );
@@ -132,7 +135,6 @@ class Admin_Settings_Page extends Add_Page {
 			'capability' => 'manage_options',
 			'tab'        => __( 'Users' ),
 			'heading'    => __( 'User Options' ),
-			'icon'       => 'dashicons-admin-users',
 			'content'    => '',
 			'callback'   => [ $this, 'users_tab' ]
 		] );
@@ -158,6 +160,9 @@ class Admin_Settings_Page extends Add_Page {
 	 */
 	public function dashboard_tab() {
 		include SCP_PATH . 'views/backend/forms/partials/settings-admin-dashboard.php';
+	}
+	public function content_tab() {
+		include SCP_PATH . 'views/backend/forms/partials/settings-admin-content.php';
 	}
 
 	/**

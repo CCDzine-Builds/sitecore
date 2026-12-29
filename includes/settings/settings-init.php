@@ -48,6 +48,7 @@ function admin_settings() {
 
 	$sections  = new Settings_Class\Settings_Sections_Admin;
 	$dashboard = new Settings_Class\Settings_Fields_Admin_Dashboard;
+	$content   = new Settings_Class\Settings_Fields_Content;
 	$footer    = new Settings_Class\Settings_Fields_Admin_Footer;
 	$forms     = new Settings_Class\Settings_Fields_Admin_Forms;
 	$header    = new Settings_Class\Settings_Fields_Admin_Header;
@@ -58,6 +59,7 @@ function admin_settings() {
 
 	$sections  -> sections();
 	$dashboard -> fields();
+	$content   -> fields();
 	$footer    -> fields();
 	$forms     -> fields();
 	$header    -> fields();
@@ -76,12 +78,10 @@ function admin_settings() {
 function content_settings() {
 
 	$sections  = new Settings_Class\Settings_Sections_Content;
-	$options   = new Settings_Class\Settings_Fields_Content;
 	$meta_tags = new Settings_Class\Settings_Fields_Meta_Tags;
 	$page      = new Backend_Class\Content_Settings_Page;
 
 	$sections  -> sections();
-	$options   -> fields();
 	$meta_tags -> fields();
 	$page      -> add_page();
 }

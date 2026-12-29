@@ -45,6 +45,17 @@ class Settings_Sections_Admin extends Settings_Sections {
 				]
 			],
 			[
+				'id'       => 'scp-settings-section-admin-content',
+				'title'    => __( 'Content Settings', 'sitecore' ),
+				'callback' => '',
+				'page'     => 'options-admin',
+				'args'     => [
+					'before_section' => '',
+					'after_section'  => '',
+					'section_class'  => 'settings-section-admin-content'
+				]
+			],
+			[
 				'id'       => 'scp-settings-section-admin-forms',
 				'title'    => __( 'Form Settings', 'sitecore' ),
 				'callback' => '',

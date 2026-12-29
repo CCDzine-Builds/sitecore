@@ -13,9 +13,11 @@ namespace SiteCore\Views\Admin;
 ?>
 <div>
 	<?php do_action( 'scp_before_content_settings' ); ?>
-	<?php
-	settings_fields( 'custom-content' );
-	do_settings_sections( 'custom-content' );
-	?>
+	<table class="form-table" role="presentation">
+		<?php
+		settings_fields( 'options-admin' );
+		do_settings_fields( 'options-admin', 'scp-settings-section-admin-content' );
+		?>
+	</table>
 	<?php do_action( 'scp_after_content_settings' ); ?>
 </div>
