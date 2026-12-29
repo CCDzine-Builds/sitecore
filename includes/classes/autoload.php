@@ -116,7 +116,6 @@ function settings() {
 		ns( 'Settings', 'Settings_Sections_Developer' )      => f( 'settings', 'settings-sections-developer.php' ),
 		ns( 'Settings', 'Settings_Fields' )                  => f( 'settings', 'settings-fields.php' ),
 		ns( 'Settings', 'Settings_Fields_Sample' )           => f( 'settings', 'settings-fields-sample.php' ),
-		ns( 'Settings', 'Settings_Fields_Features' )         => f( 'settings', 'settings-fields-features.php' ),
 		ns( 'Settings', 'Settings_Fields_Content' )          => f( 'settings', 'settings-fields-content.php' ),
 		ns( 'Settings', 'Settings_Fields_Meta_Tags' )        => f( 'settings', 'settings-fields-meta-tags.php' ),
 		ns( 'Settings', 'Settings_Fields_Admin_Dashboard' )  => f( 'settings', 'settings-fields-admin-dashboard.php' ),

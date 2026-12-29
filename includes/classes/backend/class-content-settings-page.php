@@ -102,7 +102,7 @@ class Content_Settings_Page extends Add_Page {
 		if ( get_option( 'enable_sample_files' ) ) :
 		$this->add_content_tab( [
 			'capability' => 'read',
-			'id'         => 'content-settings-intro',
+			'id'         => 'intro',
 			'tab'        => __( 'Intro', 'sitecore' ),
 			'heading'    => __( 'About This Website\'s Content', 'sitecore' ),
 			'icon'       => 'dashicons-info',
@@ -113,17 +113,7 @@ class Content_Settings_Page extends Add_Page {
 
 		$this->add_content_tab( [
 			'capability' => 'manage_options',
-			'id'         => 'content-settings-features',
-			'tab'        => __( 'Features', 'sitecore' ),
-			'heading'    => __( 'Content Features', 'sitecore' ),
-			'icon'       => 'dashicons-flag',
-			'content'    => '',
-			'callback'   => [ $this, 'features_tab' ]
-		] );
-
-		$this->add_content_tab( [
-			'capability' => 'manage_options',
-			'id'         => 'content-settings',
+			'id'         => 'content',
 			'tab'        => __( 'Options', 'sitecore' ),
 			'heading'    => __( 'Content Options', 'sitecore' ),
 			'icon'       => 'dashicons-admin-generic',
@@ -134,7 +124,7 @@ class Content_Settings_Page extends Add_Page {
 		if ( get_option( 'enable_meta_tags', true ) ) :
 			$this->add_content_tab( [
 				'capability' => 'read',
-				'id'         => 'content-settings-meta-tags',
+				'id'         => 'meta-tags',
 				'tab'        => __( 'Meta', 'sitecore' ),
 				'heading'    => __( 'Frontend Meta Tags', 'sitecore' ),
 				'icon'       => 'dashicons-share1',
@@ -153,17 +143,6 @@ class Content_Settings_Page extends Add_Page {
 	 */
 	public function intro_tab() {
 		include SCP_PATH . 'views/backend/forms/partials/settings-content-intro.php';
-	}
-
-	/**
-	 * Features callback
-	 *
-	 * @since  1.0.0
-	 * @access public
-	 * @return mixed Returns the tab content.
-	 */
-	public function features_tab() {
-		include SCP_PATH . 'views/backend/forms/partials/settings-features.php';
 	}
 
 	/**
