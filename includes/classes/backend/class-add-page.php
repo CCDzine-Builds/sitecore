@@ -726,7 +726,7 @@ class Add_Page {
 
 					// Print the linked list item with or without icon.
 					?>
-						<li class="<?php echo $tab['class']; ?>">
+						<li class="<?php echo $tab['class']; ?>" data-toggle="tab">
 							<a href="<?php echo esc_url( $href ); ?>" aria-controls="<?php echo esc_attr( $tab['id'] ); ?>">
 								<?php echo $icon . $tab['tab']; ?>
 							</a>
@@ -1188,9 +1188,27 @@ class Add_Page {
 	 * @return void
 	 */
 	public function admin_print_scripts() {
+
+		// Get the primary tabs for this page.
+		$tabs = $this->get_content_tabs();
+
+		if ( is_array( $tabs ) && count( $tabs ) > 1 ) :
 		?>
-		<!-- Findme --><script><?php echo $this->page_options['menu_slug']; ?></script>
+		<script>
+			// Open current tab after refresh page
+			$(function() {
+				$('a[data-toggle="tab"]').on('click', function(e) {
+					window.localStorage.setItem('activeTab', $(e.target).attr('href'));
+				});
+				var activeTab = window.localStorage.getItem('activeTab');
+				if (activeTab) {
+					$('.admin-tabs-list li a[href="' + activeTab + '"]').tab('show');
+					//window.localStorage.removeItem("activeTab");
+				}
+			});
+		</script>
 		<?php
+		endif; // If $tabs
 	}
 
 	/**
