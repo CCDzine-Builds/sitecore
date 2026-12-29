@@ -106,6 +106,23 @@
 .admin-tabs[data-tab_mouseevent=hover] .admin-tabs-list .content-tab.active a {
   cursor: pointer;
 }
+.admin-tabs .tabs-fieldset {
+  padding: 0 1rem;
+  border: solid 1px #ccd0d4;
+}
+.admin-tabs .tabs-fieldset + .tabs-fieldset {
+  margin-top: 20px;
+}
+.admin-tabs .tabs-fieldset table {
+  margin: 0;
+}
+.admin-tabs .tabs-legend {
+  position: relative;
+  top: -0.125em;
+  padding: 0 0.625em;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
 
 .rtl .admin-tabs .admin-tabs-list {
   padding: 0 0.5em 0 0;

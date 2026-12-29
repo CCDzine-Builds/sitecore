@@ -12,7 +12,7 @@ namespace SiteCore\Classes\Settings;
 
 use function SiteCore\Core\platform_name;
 
-class Settings_Fields_Admin_Menu extends Settings_Fields {
+class Settings_Fields_Admin extends Settings_Fields {
 
 	/**
 	 * Constructor method

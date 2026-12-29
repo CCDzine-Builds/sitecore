@@ -13,7 +13,7 @@ namespace SiteCore\Views\Admin;
 use SiteCore\Classes\Settings as Settings;
 use function SiteCore\Core\is_classicpress;
 
-$settings = new Settings\Settings_Fields_Admin_Menu;
+$settings = new Settings\Settings_Fields_Admin;
 
 // Determine whether blocks are used.
 $editor_replace     = get_option( 'editor-options-replace' );

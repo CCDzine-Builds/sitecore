@@ -59,6 +59,34 @@ class Settings_Fields_Admin_Users extends Settings_Fields {
 					'description' => __( 'Check to disable the user admin color scheme picker.', 'sitecore' ),
 					'class'       => 'admin-field'
 				]
+			],
+			[
+				'id'       => 'disable_user_toolbar',
+				'title'    => __( 'Disable Toolbar', 'sitecore' ),
+				'callback' => [ $this, 'disable_user_toolbar_callback' ],
+				'page'     => 'options-admin',
+				'section'  => 'scp-settings-section-admin-users',
+				'type'     => 'checkbox',
+				'args'     => [
+					'description' => __( 'Check to add option for disabling the user toolbar on the front end.', 'sitecore' ),
+					'class'       => 'admin-field'
+				]
+			],
+			[
+				'id'       => 'email_from_name',
+				'title'    => __( 'Email From Text', 'sitecore' ),
+				'callback' => [ $this, 'email_from_name_callback' ],
+				'page'     => 'options-admin',
+				'section'  => 'scp-settings-section-admin-users',
+				'type'     => 'checkbox',
+				'args'     => [
+					'description' => sprintf(
+						__( 'For the "From" line in emails sent from the %s platform.', 'sitecore' ),
+						platform_name()
+					),
+					'label_for' => 'email_from_name',
+					'class'     => 'admin-field'
+				]
 			]
 		];
 
@@ -120,6 +148,42 @@ class Settings_Fields_Admin_Users extends Settings_Fields {
 			$option = false;
 		}
 		return apply_filters( 'scp_disable_admin_color_schemes', $option );
+	}
+
+	/**
+	 * Sanitize Disable Toolbar field
+	 *
+	 * @since  1.0.0
+	 * @access public
+	 * @return boolean
+	 */
+	public function disable_user_toolbar_sanitize() {
+
+		$option = get_option( 'disable_user_toolbar', false );
+		if ( true == $option ) {
+			$option = true;
+		} else {
+			$option = false;
+		}
+		return apply_filters( 'scp_disable_user_toolbar', $option );
+	}
+
+	/**
+	 * Sanitize Email From Line field
+	 *
+	 * @since  1.0.0
+	 * @access public
+	 * @return boolean
+	 */
+	public function email_from_name_sanitize() {
+
+		$option = get_option( 'email_from_name', '' );
+
+		if ( ! empty( $option ) && ! ctype_space( $option ) ) {
+			$option = esc_html( $option );
+			return apply_filters( 'scp_email_from_name', $option );
+		}
+		return null;
 	}
 
 	/**
@@ -236,6 +300,75 @@ class Settings_Fields_Admin_Users extends Settings_Fields {
 				__( 'This is handy for custom admin themes.', 'sitecore' )
 			);
 		}
+
+		echo $html;
+	}
+
+	/**
+	 * Disable Toolbar field callback
+	 *
+	 * @since  1.0.0
+	 * @access public
+	 * @return void
+	 */
+	public function disable_user_toolbar_callback() {
+
+		$fields   = $this->settings_fields;
+		$order    = 3;
+		$field_id = $fields[$order]['id'];
+		$option   = $this->disable_user_toolbar_sanitize();
+
+		$html = sprintf(
+			'<fieldset><legend class="screen-reader-text">%s</legend>',
+			$fields[$order]['title']
+		);
+		$html .= sprintf(
+			'<label for="%s">',
+			$field_id
+		);
+		$html .= sprintf(
+			'<input type="checkbox" id="%s" name="%s" value="1" %s /> %s',
+			$field_id,
+			$field_id,
+			checked( 1, $option, false ),
+			$fields[$order]['args']['description']
+		);
+		$html .= '</label></fieldset>';
+		$html .= __( '<p class="description">Adds a link under Users in the admin menu.</p>', 'sitecore' );
+
+		echo $html;
+	}
+
+	/**
+	 * Email From Line field callback
+	 *
+	 * @since  1.0.0
+	 * @access public
+	 * @return void
+	 */
+	public function email_from_name_callback() {
+
+		$fields   = $this->settings_fields;
+		$order    = 4;
+		$field_id = $fields[$order]['id'];
+		$option   = $this->email_from_name_sanitize();
+
+		$html = sprintf(
+			'<fieldset><legend class="screen-reader-text">%s</legend>',
+			$fields[$order]['title']
+		);
+		$html .= sprintf(
+			'<input type="text" id="%s" name="%s" value="%s" placeholder="%s" />',
+			$field_id,
+			$field_id,
+			$option,
+			__( 'Enter Text', 'sitecore' )
+		);
+		$html .= '</fieldset>';
+		$html .= sprintf(
+			'<p class="description">%s</p>',
+			$fields[$order]['args']['description']
+		);
 
 		echo $html;
 	}

@@ -59,166 +59,53 @@ class Admin_Settings_Page extends Add_Page {
 	public function tabs() {
 
 		$this->add_content_tab( [
-			'id'         => 'menu',
+			'id'         => 'admin',
 			'capability' => 'manage_options',
-			'tab'        => __( 'Menu' ),
-			'heading'    => __( 'Admin Menu' ),
+			'tab'        => __( 'Admin' ),
+			'heading'    => __( 'Admin Screens' ),
 			'content'    => '',
-			'callback'   => [ $this, 'menu_tab' ]
-		] );
-
-		$this->add_content_tab( [
-			'id'         => 'dashboard',
-			'capability' => 'manage_options',
-			'tab'        => __( 'Dashboard' ),
-			'heading'    => __( 'User Dashboard' ),
-			'content'    => '',
-			'callback'   => [ $this, 'dashboard_tab' ]
+			'callback'   => [ $this, 'admin_tab' ]
 		] );
 
 		$this->add_content_tab( [
 			'id'         => 'content',
 			'capability' => 'manage_options',
 			'tab'        => __( 'Content' ),
-			'heading'    => __( 'Site Content' ),
+			'heading'    => __( 'Website Content' ),
 			'content'    => '',
 			'callback'   => [ $this, 'content_tab' ]
-		] );
-
-		$this->add_content_tab( [
-			'id'         => 'forms',
-			'capability' => 'manage_options',
-			'tab'        => __( 'Forms' ),
-			'heading'    => __( 'Form Options' ),
-			'content'    => '',
-			'callback'   => [ $this, 'forms_tab' ]
-		] );
-
-		$this->add_content_tab( [
-			'id'         => 'toolbar',
-			'capability' => 'manage_options',
-			'tab'        => __( 'Toolbar' ),
-			'heading'    => __( 'User Toolbar' ),
-			'content'    => '',
-			'callback'   => [ $this, 'toolbar_tab' ]
-		] );
-
-		/**
-		 * This plugin was developed alongside a theme boilerplate.
-		 * That theme also has an admin header so do not load
-		 * the admin header tab.
-		 *
-		 * Delete this condition as needed.
-		 */
-		if ( ! get_theme_mod( SCP_THEME_PREFIX . 'admin_header' ) ) :
-		$this->add_content_tab( [
-			'id'         => 'header',
-			'capability' => 'manage_options',
-			'tab'        => __( 'Header' ),
-			'heading'    => __( 'Admin Header' ),
-			'content'    => '',
-			'callback'   => [ $this, 'header_tab' ]
-		] );
-		endif;
-
-		$this->add_content_tab( [
-			'id'         => 'footer',
-			'capability' => 'manage_options',
-			'tab'        => __( 'Footer' ),
-			'heading'    => __( 'Admin Footer' ),
-			'content'    => '',
-			'callback'   => [ $this, 'footer_tab' ]
 		] );
 
 		$this->add_content_tab( [
 			'id'         => 'users',
 			'capability' => 'manage_options',
 			'tab'        => __( 'Users' ),
-			'heading'    => __( 'User Options' ),
+			'heading'    => __( 'Website Users' ),
 			'content'    => '',
 			'callback'   => [ $this, 'users_tab' ]
 		] );
 	}
 
 	/**
-	 * Menu tab callback
+	 * Admin tab callback
 	 *
 	 * @since  1.0.0
 	 * @access public
 	 * @return mixed Returns the tab content.
 	 */
-	public function menu_tab() {
-		include SCP_PATH . 'views/backend/forms/partials/settings-admin-menu.php';
+	public function admin_tab() {
+		include SCP_PATH . 'views/backend/forms/partials/settings-admin.php';
 	}
 
 	/**
-	 * Dashboard tab callback
+	 * Content tab callback
 	 *
 	 * @since  1.0.0
 	 * @access public
 	 * @return mixed Returns the tab content.
 	 */
-	public function dashboard_tab() {
-		include SCP_PATH . 'views/backend/forms/partials/settings-admin-dashboard.php';
-	}
 	public function content_tab() {
 		include SCP_PATH . 'views/backend/forms/partials/settings-admin-content.php';
-	}
-
-	/**
-	 * Forms tab callback
-	 *
-	 * @since  1.0.0
-	 * @access public
-	 * @return mixed Returns the tab content.
-	 */
-	public function forms_tab() {
-		include SCP_PATH . 'views/backend/forms/partials/settings-admin-forms.php';
-	}
-
-	/**
-	 * Toolbar tab callback
-	 *
-	 * @since  1.0.0
-	 * @access public
-	 * @return mixed Returns the tab content.
-	 */
-	public function toolbar_tab() {
-		include SCP_PATH . 'views/backend/forms/partials/settings-admin-toolbar.php';
-	}
-
-	/**
-	 * Header tab callback
-	 *
-	 * @since  1.0.0
-	 * @access public
-	 * @return mixed Returns the tab content.
-	 */
-	public function header_tab() {
-
-		/**
-		 * This plugin was developed alongside a theme boilerplate.
-		 * That theme also has an admin header so do not load
-		 * the admin header tab.
-		 *
-		 * Delete this condition as needed.
-		 */
-		if ( get_theme_mod( SCP_THEME_PREFIX . 'admin_header' ) ) {
-			return;
-		}
-
-		include SCP_PATH . 'views/backend/forms/partials/settings-admin-header.php';
-	}
-
-	/**
-	 * Footer tab callback
-	 *
-	 * @since  1.0.0
-	 * @access public
-	 * @return mixed Returns the tab content.
-	 */
-	public function footer_tab() {
-		include SCP_PATH . 'views/backend/forms/partials/settings-admin-footer.php';
 	}
 
 	/**

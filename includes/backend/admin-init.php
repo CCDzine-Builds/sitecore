@@ -222,10 +222,7 @@ function redirect_editor_pages() {
  * @return void
  */
 function remove_toolbar_logo( $wp_admin_bar ) {
-
-	if ( get_option( 'toolbar_remove_platform_link', true ) ) {
-		$wp_admin_bar->remove_node( 'wp-logo' );
-	}
+	$wp_admin_bar->remove_node( 'wp-logo' );
 }
 
 /**

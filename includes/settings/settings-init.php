@@ -50,10 +50,8 @@ function admin_settings() {
 	$dashboard = new Settings_Class\Settings_Fields_Admin_Dashboard;
 	$content   = new Settings_Class\Settings_Fields_Content;
 	$footer    = new Settings_Class\Settings_Fields_Admin_Footer;
-	$forms     = new Settings_Class\Settings_Fields_Admin_Forms;
 	$header    = new Settings_Class\Settings_Fields_Admin_Header;
-	$menu      = new Settings_Class\Settings_Fields_Admin_Menu;
-	$toolbar   = new Settings_Class\Settings_Fields_Admin_Toolbar;
+	$admin     = new Settings_Class\Settings_Fields_Admin;
 	$users     = new Settings_Class\Settings_Fields_Admin_Users;
 	$page      = new Backend_Class\Admin_Settings_Page;
 
@@ -61,10 +59,8 @@ function admin_settings() {
 	$dashboard -> fields();
 	$content   -> fields();
 	$footer    -> fields();
-	$forms     -> fields();
 	$header    -> fields();
-	$menu      -> fields();
-	$toolbar   -> fields();
+	$admin     -> fields();
 	$users     -> fields();
 	$page      -> add_page();
 }

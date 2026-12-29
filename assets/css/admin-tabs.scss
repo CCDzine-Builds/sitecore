@@ -165,6 +165,27 @@
 			}
 		}
 	}
+
+	.tabs-fieldset {
+		padding: 0 1rem;
+		border: solid 1px #ccd0d4;
+
+		+.tabs-fieldset {
+			margin-top: 20px;
+		}
+
+		table {
+			margin: 0;
+		}
+	}
+
+	.tabs-legend {
+		position: relative;
+		top: -0.125em;
+		padding: 0 0.625em;
+		font-size: 0.875rem;
+		font-weight: 600;
+	}
 }
 
 .rtl {
