@@ -186,9 +186,7 @@ add_action( 'init', __NAMESPACE__ . '\load_plugin_textdomain' );
 function plugin_page_link( $links ) {
 
 	$page = '';
-	if ( get_option( 'enable_sample_files', false ) ) {
-		$page = 'index.php?page=manage-website';
-	} elseif ( get_option( 'enable_custom_dashboard', false ) ) {
+	if ( get_option( 'enable_custom_dashboard', false ) ) {
 		$page = 'index.php';
 	} else {
 		return $links;

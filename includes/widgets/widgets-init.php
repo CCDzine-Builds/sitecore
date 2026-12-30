@@ -43,15 +43,7 @@ function setup() {
  * @since  1.0.0
  * @return void
  */
-function classes() {
-
-	if (
-		class_exists( 'SiteCore\Classes\Widgets\Sample_Widget' ) &&
-		get_option( 'enable_sample_files', false )
-	) {
-		new Widgets_Class\Sample_Widget;
-	}
-}
+function classes() {}
 
 /**
  * Links widget arguments

@@ -86,12 +86,6 @@ settings_fields( 'custom-features' );
 				</td>
 			</tr>
 			<?php endif; ?>
-			<tr class="admin-field">
-				<th scope="row"><?php _e( 'Enable Sample Files', 'sitecore' ); ?></th>
-				<td>
-					<?php $settings->enable_sample_files_callback(); ?>
-				</td>
-			</tr>
 		</tbody>
 	</table>
 </fieldset>

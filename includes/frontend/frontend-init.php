@@ -52,12 +52,6 @@ function setup() {
 	// Remove user toolbar items.
 	add_action( 'admin_bar_menu', $ns( 'remove_toolbar_items' ), 999 );
 
-	// Filtered post type archive titles & descriptions.
-	if ( get_option( 'enable_sample_files', false ) ) {
-		add_filter( 'get_the_archive_title', $ns( 'archive_titles' ) );
-		add_filter( 'get_the_archive_description', $ns( 'archive_descriptions' ) );
-	}
-
 	// Block styles.
 	if (
 		'tinymce'  == get_option( 'editor-options-replace', 'tinymce' ) &&
@@ -74,13 +68,7 @@ function setup() {
  * @since  1.0.0
  * @return void
  */
-function classes() {
-
-	if ( get_option( 'enable_sample_files', false ) ) {
-		new Front_Class\Title_Sample;
-		new Front_Class\Content_Sample;
-	}
-}
+function classes() {}
 
 /**
  * Clean up meta tags from the <head>

@@ -15,10 +15,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	die;
 }
 
-if ( ! get_option( 'enable_sample_files', false ) ) {
-	return;
-}
-
 if ( function_exists( 'acf_add_local_field_group' ) ) :
 
 	acf_add_local_field_group( [

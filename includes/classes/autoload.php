@@ -80,15 +80,12 @@ function f( $dir, $file ) {
 function core() {
 
 	$classes = [
-		ns( 'Core', 'Editor_Options' )            => f( 'core', 'editor-options.php' ),
-		ns( 'Core', 'Register_Type' )             => f( 'core', 'register-type.php' ),
-		ns( 'Core', 'Register_Sample_Type' )      => f( 'core', 'register-sample-type.php' ),
-		ns( 'Core', 'Register_Admin' )            => f( 'core', 'register-admin.php' ),
-		ns( 'Core', 'Register_Tax' )              => f( 'core', 'register-tax.php' ),
-		ns( 'Core', 'Register_Sample_Tax' )       => f( 'core', 'register-sample-tax.php' ),
-		ns( 'Core', 'Register_Media_Type' )       => f( 'core', 'register-media-type.php' ),
-		ns( 'Core', 'Register_Shortcode' )        => f( 'core', 'register-shortcode.php' ),
-		ns( 'Core', 'Register_Sample_Shortcode' ) => f( 'core', 'register-sample-shortcode.php' ),
+		ns( 'Core', 'Editor_Options' ) => f( 'core', 'editor-options.php' ),
+		ns( 'Core', 'Register_Type' )  => f( 'core', 'register-type.php' ),
+		ns( 'Core', 'Register_Admin' ) => f( 'core', 'register-admin.php' ),
+		ns( 'Core', 'Register_Tax' )   => f( 'core', 'register-tax.php' ),
+		ns( 'Core', 'Register_Media_Type' ) => f( 'core', 'register-media-type.php' ),
+		ns( 'Core', 'Register_Shortcode' )  => f( 'core', 'register-shortcode.php' )
 	];
 	spl_autoload_register(
 		function ( string $class ) use ( $classes ) {
@@ -108,23 +105,21 @@ function core() {
 function settings() {
 
 	$classes = [
-		ns( 'Settings', 'Settings_Sections' )                => f( 'settings', 'settings-sections.php' ),
-		ns( 'Settings', 'Settings_Sections_Sample' )         => f( 'settings', 'settings-sections-sample.php' ),
-		ns( 'Settings', 'Settings_Sections_Admin' )          => f( 'settings', 'settings-sections-admin.php' ),
-		ns( 'Settings', 'Settings_Sections_Network_Admin' )  => f( 'settings', 'settings-sections-network-admin.php' ),
-		ns( 'Settings', 'Settings_Sections_Tools' )      => f( 'settings', 'settings-sections-developer.php' ),
-		ns( 'Settings', 'Settings_Fields' )                  => f( 'settings', 'settings-fields.php' ),
-		ns( 'Settings', 'Settings_Fields_Sample' )           => f( 'settings', 'settings-fields-sample.php' ),
-		ns( 'Settings', 'Settings_Fields_Content' )          => f( 'settings', 'settings-fields-content.php' ),
+		ns( 'Settings', 'Settings_Sections' ) => f( 'settings', 'settings-sections.php' ),
+		ns( 'Settings', 'Settings_Sections_Admin' ) => f( 'settings', 'settings-sections-admin.php' ),
+		ns( 'Settings', 'Settings_Sections_Network_Admin' ) => f( 'settings', 'settings-sections-network-admin.php' ),
+		ns( 'Settings', 'Settings_Sections_Tools' ) => f( 'settings', 'settings-sections-developer.php' ),
+		ns( 'Settings', 'Settings_Fields' ) => f( 'settings', 'settings-fields.php' ),
+		ns( 'Settings', 'Settings_Fields_Content' ) => f( 'settings', 'settings-fields-content.php' ),
 		ns( 'Settings', 'Settings_Fields_Admin_Dashboard' )  => f( 'settings', 'settings-fields-admin-dashboard.php' ),
 		ns( 'Settings', 'Settings_Fields_Network_Admin_Dashboard' ) => f( 'settings', 'settings-fields-network-admin-dashboard.php' ),
-		ns( 'Settings', 'Settings_Fields_Admin_Footer' )       => f( 'settings', 'settings-fields-admin-footer.php' ),
-		ns( 'Settings', 'Settings_Fields_Admin_Header' )       => f( 'settings', 'settings-fields-admin-header.php' ),
-		ns( 'Settings', 'Settings_Fields_Admin' )         => f( 'settings', 'settings-fields-admin.php' ),
+		ns( 'Settings', 'Settings_Fields_Admin_Footer' ) => f( 'settings', 'settings-fields-admin-footer.php' ),
+		ns( 'Settings', 'Settings_Fields_Admin_Header' ) => f( 'settings', 'settings-fields-admin-header.php' ),
+		ns( 'Settings', 'Settings_Fields_Admin' ) => f( 'settings', 'settings-fields-admin.php' ),
 		ns( 'Settings', 'Settings_Fields_Network_Admin_Menu' ) => f( 'settings', 'settings-fields-network-admin-menu.php' ),
-		ns( 'Settings', 'Settings_Fields_Admin_Users' )        => f( 'settings', 'settings-fields-admin-users.php' ),
-		ns( 'Settings', 'Settings_Fields_Tools' )          => f( 'settings', 'settings-fields-tools.php' ),
-		ns( 'Settings', 'Settings_Fields_Media_Images' )       => f( 'settings', 'settings-fields-media-images.php' ),
+		ns( 'Settings', 'Settings_Fields_Admin_Users' ) => f( 'settings', 'settings-fields-admin-users.php' ),
+		ns( 'Settings', 'Settings_Fields_Tools' ) => f( 'settings', 'settings-fields-tools.php' ),
+		ns( 'Settings', 'Settings_Fields_Media_Images' ) => f( 'settings', 'settings-fields-media-images.php' )
 	];
 	spl_autoload_register(
 		function ( string $class ) use ( $classes ) {
@@ -145,8 +140,8 @@ function tools() {
 
 	$classes = [
 		ns( 'Tools', 'Manage_Fields' ) => f( 'tools', 'manage-fields.php' ),
-		ns( 'Tools', 'Customizer_Reset' )      => f( 'tools', 'customizer-reset.php' ),
-		ns( 'Tools', 'Disable_User_Toolbar' )  => f( 'tools', 'disable-user-toolbar.php' )
+		ns( 'Tools', 'Customizer_Reset' ) => f( 'tools', 'customizer-reset.php' ),
+		ns( 'Tools', 'Disable_User_Toolbar' ) => f( 'tools', 'disable-user-toolbar.php' )
 	];
 	spl_autoload_register(
 		function ( string $class ) use ( $classes ) {
@@ -204,9 +199,8 @@ function users() {
 function vendor() {
 
 	$classes = [
-		ns( 'Vendor', 'Plugin' )             => f( 'vendor', 'plugin.php' ),
-		ns( 'Vendor', 'Plugin_Sample' )      => f( 'vendor', 'plugin-sample.php' ),
-		ns( 'Vendor', 'Plugin_ACF' )         => f( 'vendor', 'plugin-acf.php' )
+		ns( 'Vendor', 'Plugin' )     => f( 'vendor', 'plugin.php' ),
+		ns( 'Vendor', 'Plugin_ACF' ) => f( 'vendor', 'plugin-acf.php' )
 	];
 	spl_autoload_register(
 		function ( string $class ) use ( $classes ) {
@@ -226,17 +220,11 @@ function vendor() {
 function admin() {
 
 	$classes = [
-		ns( 'Admin', 'Add_Page' )                => f( 'backend', 'add-page.php' ),
-		ns( 'Admin', 'Sample_Page' )             => f( 'backend', 'sample-page.php' ),
-		ns( 'Admin', 'Sample_Network_Page' )     => f( 'backend', 'sample-network-page.php' ),
-		ns( 'Admin', 'Sample_Subpage' )          => f( 'backend', 'sample-subpage.php' ),
-		ns( 'Admin', 'Sample_Network_Subpage' )  => f( 'backend', 'sample-network-subpage.php' ),
-		ns( 'Admin', 'Dashboard_Tabs_ACF' )      => f( 'backend', 'dashboard-tabs-acf.php' ),
-		ns( 'Admin', 'Custom_Features_Page' )     => f( 'backend', 'custom-features-page.php' ),
+		ns( 'Admin', 'Add_Page' ) => f( 'backend', 'add-page.php' ),
+		ns( 'Admin', 'Dashboard_Tabs_ACF' ) => f( 'backend', 'dashboard-tabs-acf.php' ),
+		ns( 'Admin', 'Custom_Features_Page' ) => f( 'backend', 'custom-features-page.php' ),
 		ns( 'Admin', 'Network_Custom_Features_Page' ) => f( 'backend', 'network-admin-settings-page.php' ),
-		ns( 'Admin', 'Manage_Website_Page' )     => f( 'backend', 'manage-website-page.php' ),
-		ns( 'Admin', 'Sample_ACF_Options' )      => f( 'backend', 'sample-acf-options.php' ),
-		ns( 'Admin', 'Sample_ACF_Suboptions' )   => f( 'backend', 'sample-acf-suboptions.php' )
+		ns( 'Admin', 'Manage_Website_Page' ) => f( 'backend', 'manage-website-page.php' )
 	];
 	spl_autoload_register(
 		function ( string $class ) use ( $classes ) {
@@ -257,9 +245,7 @@ function front() {
 
 	$classes = [
 		ns( 'Front', 'Title_Filter' )   => f( 'frontend', 'title-filter.php' ),
-		ns( 'Front', 'Title_Sample' )   => f( 'frontend', 'title-sample.php' ),
-		ns( 'Front', 'Content_Filter' ) => f( 'frontend', 'content-filter.php' ),
-		ns( 'Front', 'Content_Sample' ) => f( 'frontend', 'content-sample.php' )
+		ns( 'Front', 'Content_Filter' ) => f( 'frontend', 'content-filter.php' )
 	];
 	spl_autoload_register(
 		function ( string $class ) use ( $classes ) {
@@ -279,8 +265,7 @@ function front() {
 function widgets() {
 
 	$classes = [
-		ns( 'Widgets', 'Add_Widget' )    => f( 'widgets', 'add-widget.php' ),
-		ns( 'Widgets', 'Sample_Widget' ) => f( 'widgets', 'sample-widget.php' )
+		ns( 'Widgets', 'Add_Widget' ) => f( 'widgets', 'add-widget.php' )
 	];
 	spl_autoload_register(
 		function ( string $class ) use ( $classes ) {

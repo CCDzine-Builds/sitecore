@@ -107,21 +107,6 @@ class Settings_Fields_Tools extends Settings_Fields {
 					'description' => __( 'Disable Google\'s next-generation tracking technology.', 'sitecore' ),
 					'class'       => 'admin-field'
 				]
-			],
-			[
-				'id'       => 'enable_sample_files',
-				'title'    => __( 'Enable Sample Files', 'sitecore' ),
-				'callback' => [ $this, 'enable_sample_files_callback' ],
-				'page'     => $register['page'],
-				'section'  => $register['section'],
-				'type'     => 'checkbox',
-				'args'     => [
-					'description' => sprintf(
-						__( 'Load content and pages that have been included in the %s plugin for demonstration purposes.', 'sitecore' ),
-						SCP_NAME
-					),
-					'class'       => 'admin-field'
-				]
 			]
 		];
 
@@ -274,24 +259,6 @@ class Settings_Fields_Tools extends Settings_Fields {
 			$option = false;
 		}
 		return apply_filters( 'scp_disable_floc', $option );
-	}
-
-	/**
-	 * Sanitize Enable Sample Files field
-	 *
-	 * @since  1.0.0
-	 * @access public
-	 * @return boolean
-	 */
-	public function enable_sample_files_sanitize() {
-
-		$option = get_option( 'enable_sample_files', false );
-		if ( true == $option ) {
-			$option = true;
-		} else {
-			$option = false;
-		}
-		return apply_filters( 'scp_enable_sample_files', $option );
 	}
 
 	/**
@@ -551,40 +518,6 @@ class Settings_Fields_Tools extends Settings_Fields {
 	}
 
 	/**
-	 * Enable Sample Files field callback
-	 *
-	 * @since  1.0.0
-	 * @access public
-	 * @return void
-	 */
-	public function enable_sample_files_callback() {
-
-		$fields   = $this->settings_fields;
-		$order    = 6;
-		$field_id = $fields[$order]['id'];
-		$option   = $this->enable_sample_files_sanitize();
-
-		$html = sprintf(
-			'<fieldset><legend class="screen-reader-text">%s</legend>',
-			$fields[$order]['title']
-		);
-		$html .= sprintf(
-			'<label for="%s">',
-			$field_id
-		);
-		$html .= sprintf(
-			'<input type="checkbox" id="%s" name="%s" value="1" %s /> %s',
-			$field_id,
-			$field_id,
-			checked( 1, $option, false ),
-			$fields[$order]['args']['description']
-		);
-		$html .= '</label></fieldset>';
-
-		echo $html;
-	}
-
-	/**
 	 * Customizer Reset field callback
 	 *
 	 * @since  1.0.0
@@ -594,7 +527,7 @@ class Settings_Fields_Tools extends Settings_Fields {
 	public function customizer_reset_callback() {
 
 		$fields   = $this->settings_fields;
-		$order    = 7;
+		$order    = 6;
 		$field_id = $fields[$order]['id'];
 		$option   = $this->customizer_reset_sanitize();
 

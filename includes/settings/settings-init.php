@@ -35,7 +35,6 @@ function setup() {
 	add_action( 'init', $ns( 'admin_settings' ), 10 );
 	add_action( 'init', $ns( 'content_settings' ), 10 );
 	add_action( 'init', $ns( 'developer_settings' ), 10 );
-	add_action( 'init', $ns( 'sample_settings' ), 10 );
 }
 
 /**
@@ -86,26 +85,4 @@ function developer_settings() {
 
 	$sections -> sections();
 	$tools    -> fields();
-}
-
-/**
- * Sample settings
- *
- * Only registered and added if the sample files
- * settings is true on the developer settings page.
- *
- * @since  1.0.0
- * @return void
- */
-function sample_settings() {
-
-	if ( ! get_option( 'enable_sample_files', false ) ) {
-		return;
-	}
-
-	$sections = new Settings_Class\Settings_Sections_Sample;
-	$settings = new Settings_Class\Settings_Fields_Sample;
-
-	$sections -> sections();
-	$settings -> fields();
 }

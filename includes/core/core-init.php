@@ -118,17 +118,6 @@ function classes() {
 			new Core_Class\Editor_Options;
 		}
 	}
-
-	if ( get_option( 'enable_sample_files', false ) ) {
-		$sample_type = new Core_Class\Register_Sample_Type;
-		$sample_type->add_type();
-
-		$sample_tax = new Core_Class\Register_Sample_Tax;
-		$sample_tax->add_tax();
-
-		$sample_shortcode = new Core_Class\Register_Sample_Shortcode;
-		$sample_shortcode->add_shortcode();
-	}
 }
 
 /**
