@@ -28,8 +28,8 @@ class Settings_Fields_Tools extends Settings_Fields {
 
 		$register = [
 			'serialize' => false,
-			'page'      => 'developer-tools',
-			'section'   => 'scp-options-developer'
+			'page'      => 'options-admin',
+			'section'   => 'scp-options-tools'
 		];
 
 		$fields = [

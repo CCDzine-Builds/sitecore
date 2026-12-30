@@ -81,7 +81,7 @@ function content_settings() {}
  */
 function developer_settings() {
 
-	$sections = new Settings_Class\Settings_Sections_Developer;
+	$sections = new Settings_Class\Settings_Sections_Tools;
 	$tools    = new Settings_Class\Settings_Fields_Tools;
 
 	$sections -> sections();

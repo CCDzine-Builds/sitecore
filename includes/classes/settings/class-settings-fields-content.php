@@ -86,8 +86,8 @@ class Settings_Fields_Content extends Settings_Fields {
 				'id'       => 'enable_meta_tags',
 				'title'    => __( 'Enable Meta Tags', 'sitecore' ),
 				'callback' => [ $this, 'enable_meta_tags_callback' ],
-				'page'     => 'developer-tools',
-				'section'  => 'scp-options-developer-content',
+				'page'     => 'options-admin',
+				'section'  => 'scp-settings-section-admin-content',
 				'type'     => 'checkbox',
 				'args'     => [
 					'description' => __( 'Add frontend meta data tags for SEO and embed display.', 'sitecore' ),
@@ -98,8 +98,8 @@ class Settings_Fields_Content extends Settings_Fields {
 				'id'       => 'enable_structured_data',
 				'title'    => __( 'Enable Structured Data', 'sitecore' ),
 				'callback' => [ $this, 'enable_structured_data_callback' ],
-				'page'     => 'developer-tools',
-				'section'  => 'scp-options-developer-content',
+				'page'     => 'options-admin',
+				'section'  => 'scp-settings-section-admin-content',
 				'type'     => 'checkbox',
 				'args'     => [
 					'description' => __( 'Add frontend structured data to the head.', 'sitecore' ),

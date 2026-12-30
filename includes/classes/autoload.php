@@ -112,7 +112,7 @@ function settings() {
 		ns( 'Settings', 'Settings_Sections_Sample' )         => f( 'settings', 'settings-sections-sample.php' ),
 		ns( 'Settings', 'Settings_Sections_Admin' )          => f( 'settings', 'settings-sections-admin.php' ),
 		ns( 'Settings', 'Settings_Sections_Network_Admin' )  => f( 'settings', 'settings-sections-network-admin.php' ),
-		ns( 'Settings', 'Settings_Sections_Developer' )      => f( 'settings', 'settings-sections-developer.php' ),
+		ns( 'Settings', 'Settings_Sections_Tools' )      => f( 'settings', 'settings-sections-developer.php' ),
 		ns( 'Settings', 'Settings_Fields' )                  => f( 'settings', 'settings-fields.php' ),
 		ns( 'Settings', 'Settings_Fields_Sample' )           => f( 'settings', 'settings-fields-sample.php' ),
 		ns( 'Settings', 'Settings_Fields_Content' )          => f( 'settings', 'settings-fields-content.php' ),
