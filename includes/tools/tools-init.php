@@ -114,22 +114,6 @@ function is_tools_screen() {
 }
 
 /**
- * Developer settings page
- *
- * Checks for the Developer_Settings_Page class.
- *
- * @since  1.0.0
- * @return boolean Returns true if the class exists.
- */
-function dev_settings_page() {
-
-	if ( class_exists( 'SiteCore\Classes\Admin\Developer_Settings_Page', ) ) {
-		return true;
-	}
-	return false;
-}
-
-/**
  * Available tools
  *
  * Adds cards to the tools.php screen
@@ -154,21 +138,6 @@ function available_tools() {
 	</div>
 	<?php
 	endif;
-
-	if ( current_user_can( 'develop' ) && dev_settings_page() ) :
-	?>
-	<div class="card">
-		<h2 class="title"><?php _e( 'Developer Tools', 'sitecore' ); ?></h2>
-		<p>
-		<?php
-			printf(
-				__( 'As a registered developer of this website there are <a href="%s">tools available</a> to you for managing the site.', 'sitecore' ),
-				esc_url( admin_url( 'tools.php?page=developer-tools' ) )
-			);
-		?>
-		</p>
-	</div>
-	<?php endif;
 }
 
 /**
@@ -195,19 +164,6 @@ function add_help_tabs() {
 			)
 		]
 	);
-
-	if ( current_user_can( 'develop' ) && dev_settings_page() ) {
-		$screen->add_help_tab(
-			[
-				'id'      => 'dev_tools',
-				'title'   => __( 'Developer Tools', 'sitecore' ),
-				'content' => sprintf(
-					__( '<p>The <a href="%s">developer tools</a> are only available to logged-in users with the user capability of "develop" under the "Developer" user role.</p>', 'sitecore' ),
-					esc_url( admin_url( 'tools.php?page=developer-tools' ) )
-				)
-			]
-		);
-	}
 	$screen->set_help_sidebar( null );
 }
 

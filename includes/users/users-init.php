@@ -66,10 +66,7 @@ function setup() {
 	add_action( 'init', $ns( 'remove_editor_styles' ) );
 
 	// Ensure developer access.
-	if (
-		( defined( 'SCP_DEV_ACCESS' ) && SCP_DEV_ACCESS ) ||
-		( ! defined( 'SCP_DEV_ACCESS' ) && get_option( 'dev_access', false ) )
-	) {
+	if ( defined( 'SCP_DEV_ACCESS' ) && true === SCP_DEV_ACCESS ) {
 		add_action( 'init', $ns( 'developer_access' ) );
 		add_action( 'init', $ns( 'developer_access_role' ) );
 

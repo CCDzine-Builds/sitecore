@@ -69,6 +69,42 @@ class Settings_Fields_Content extends Settings_Fields {
 					'description' => __( 'Check to enable the link manager and links widget.', 'sitecore' ),
 					'class'       => 'content-field'
 				]
+			],
+			[
+				'id'       => 'enable_text_domain',
+				'title'    => __( 'Enable Translations', 'sitecore' ),
+				'callback' => [ $this, 'enable_text_domain_callback' ],
+				'page'     => 'options-admin',
+				'section'  => 'scp-settings-section-admin-content',
+				'type'     => 'checkbox',
+				'args'     => [
+					'description' => __( 'Fetch translation files if provided. Otherwise loads only US English.', 'sitecore' ),
+					'class'       => 'admin-field'
+				]
+			],
+			[
+				'id'       => 'enable_meta_tags',
+				'title'    => __( 'Enable Meta Tags', 'sitecore' ),
+				'callback' => [ $this, 'enable_meta_tags_callback' ],
+				'page'     => 'developer-tools',
+				'section'  => 'scp-options-developer-content',
+				'type'     => 'checkbox',
+				'args'     => [
+					'description' => __( 'Add frontend meta data tags for SEO and embed display.', 'sitecore' ),
+					'class'       => 'admin-field'
+				]
+			],
+			[
+				'id'       => 'enable_structured_data',
+				'title'    => __( 'Enable Structured Data', 'sitecore' ),
+				'callback' => [ $this, 'enable_structured_data_callback' ],
+				'page'     => 'developer-tools',
+				'section'  => 'scp-options-developer-content',
+				'type'     => 'checkbox',
+				'args'     => [
+					'description' => __( 'Add frontend structured data to the head.', 'sitecore' ),
+					'class'       => 'admin-field'
+				]
 			]
 		];
 
@@ -167,6 +203,60 @@ class Settings_Fields_Content extends Settings_Fields {
 			$option = false;
 		}
 		return apply_filters( 'scp_enable_link_manager', $option );
+	}
+
+	/**
+	 * Sanitize Enable Translations field
+	 *
+	 * @since  1.0.0
+	 * @access public
+	 * @return boolean
+	 */
+	public function enable_text_domain_sanitize() {
+
+		$option = get_option( 'enable_text_domain', true );
+		if ( true == $option ) {
+			$option = true;
+		} else {
+			$option = false;
+		}
+		return $option;
+	}
+
+	/**
+	 * Sanitize Enable Meta Tags field
+	 *
+	 * @since  1.0.0
+	 * @access public
+	 * @return boolean
+	 */
+	public function enable_meta_tags_sanitize() {
+
+		$option = get_option( 'enable_meta_tags', true );
+		if ( true == $option ) {
+			$option = true;
+		} else {
+			$option = false;
+		}
+		return $option;
+	}
+
+	/**
+	 * Sanitize Enable Structured Data field
+	 *
+	 * @since  1.0.0
+	 * @access public
+	 * @return boolean
+	 */
+	public function enable_structured_data_sanitize() {
+
+		$option = get_option( 'enable_structured_data', true );
+		if ( true == $option ) {
+			$option = true;
+		} else {
+			$option = false;
+		}
+		return $option;
 	}
 
 	/**
@@ -330,6 +420,116 @@ class Settings_Fields_Content extends Settings_Fields {
 	}
 
 	/**
+	 * Enable Translations field callback
+	 *
+	 * @since  1.0.0
+	 * @access public
+	 * @return void
+	 */
+	public function enable_text_domain_callback() {
+
+		$fields   = $this->settings_fields;
+		$order    = 4;
+		$field_id = $fields[$order]['id'];
+		$option   = $this->enable_text_domain_sanitize();
+
+		$html = sprintf(
+			'<fieldset><legend class="screen-reader-text">%s</legend>',
+			$fields[$order]['title']
+		);
+		$html .= sprintf(
+			'<label for="%s">',
+			$field_id
+		);
+		$html .= sprintf(
+			'<input type="checkbox" id="%s" name="%s" value="1" %s /> %s',
+			$field_id,
+			$field_id,
+			checked( 1, $option, false ),
+			$fields[$order]['args']['description']
+		);
+		$html .= '</label></fieldset>';
+		$html .= sprintf(
+			'<p class="description">%s</p>',
+			__( 'The <code>pre_load_textdomain</code> filter returns true or false.', 'sitecore' )
+		);
+
+		echo $html;
+	}
+
+	/**
+	 * Enable Meta Tags field callback
+	 *
+	 * @since  1.0.0
+	 * @access public
+	 * @return void
+	 */
+	public function enable_meta_tags_callback() {
+
+		$fields   = $this->settings_fields;
+		$order    = 5;
+		$field_id = $fields[$order]['id'];
+		$option   = $this->enable_meta_tags_sanitize();
+
+		$html = sprintf(
+			'<fieldset><legend class="screen-reader-text">%s</legend>',
+			$fields[$order]['title']
+		);
+		$html .= sprintf(
+			'<label for="%s">',
+			$field_id
+		);
+		$html .= sprintf(
+			'<input type="checkbox" id="%s" name="%s" value="1" %s /> %s',
+			$field_id,
+			$field_id,
+			checked( 1, $option, false ),
+			$fields[$order]['args']['description']
+		);
+		$html .= '</label></fieldset>';
+		$html .= sprintf(
+			'<p class="description">%s</p>',
+			__( 'Adds a tab under Content in the admin menu.', 'sitecore' )
+		);
+
+		echo $html;
+	}
+
+	/**
+	 * Enable Structured Data field callback
+	 *
+	 * @since  1.0.0
+	 * @access public
+	 * @return void
+	 */
+	public function enable_structured_data_callback() {
+
+		$fields   = $this->settings_fields;
+		$order    = 6;
+		$field_id = $fields[$order]['id'];
+		$option   = $this->enable_structured_data_sanitize();
+
+		$html = sprintf(
+			'<fieldset><legend class="screen-reader-text">%s</legend>',
+			$fields[$order]['title']
+		);
+		$html .= sprintf(
+			'<label for="%s">',
+			$field_id
+		);
+		$html .= sprintf(
+			'<input type="checkbox" id="%s" name="%s" value="1" %s /> %s',
+			$field_id,
+			$field_id,
+			checked( 1, $option, false ),
+			$fields[$order]['args']['description']
+		);
+		$html .= '</label></fieldset>';
+
+		echo $html;
+	}
+
+	/**
 	 * Posts to News field callback
 	 *
 	 * @since  1.0.0
@@ -339,7 +539,7 @@ class Settings_Fields_Content extends Settings_Fields {
 	public function posts_to_news_callback() {
 
 		$fields   = $this->settings_fields;
-		$order    = 4;
+		$order    = 7;
 		$field_id = $fields[$order]['id'];
 		$option   = $this->posts_to_news_sanitize();
 

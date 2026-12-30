@@ -124,8 +124,6 @@ function settings() {
 		ns( 'Settings', 'Settings_Fields_Network_Admin_Menu' ) => f( 'settings', 'settings-fields-network-admin-menu.php' ),
 		ns( 'Settings', 'Settings_Fields_Admin_Users' )        => f( 'settings', 'settings-fields-admin-users.php' ),
 		ns( 'Settings', 'Settings_Fields_Developer' )          => f( 'settings', 'settings-fields-developer.php' ),
-		ns( 'Settings', 'Settings_Fields_Developer_Content' )  => f( 'settings', 'settings-fields-developer-content.php' ),
-		ns( 'Settings', 'Settings_Fields_Developer_Users' )    => f( 'settings', 'settings-fields-developer-users.php' ),
 		ns( 'Settings', 'Settings_Fields_Media_Images' )       => f( 'settings', 'settings-fields-media-images.php' ),
 	];
 	spl_autoload_register(
@@ -236,7 +234,6 @@ function admin() {
 		ns( 'Admin', 'Dashboard_Tabs_ACF' )      => f( 'backend', 'dashboard-tabs-acf.php' ),
 		ns( 'Admin', 'Admin_Settings_Page' )     => f( 'backend', 'admin-settings-page.php' ),
 		ns( 'Admin', 'Network_Admin_Settings_Page' ) => f( 'backend', 'network-admin-settings-page.php' ),
-		ns( 'Admin', 'Developer_Settings_Page' ) => f( 'backend', 'developer-settings-page.php' ),
 		ns( 'Admin', 'Manage_Website_Page' )     => f( 'backend', 'manage-website-page.php' ),
 		ns( 'Admin', 'Sample_ACF_Options' )      => f( 'backend', 'sample-acf-options.php' ),
 		ns( 'Admin', 'Sample_ACF_Suboptions' )   => f( 'backend', 'sample-acf-suboptions.php' )

@@ -1195,17 +1195,17 @@ class Add_Page {
 		if ( is_array( $tabs ) && count( $tabs ) > 1 ) :
 		?>
 		<script>
-			// Open current tab after refresh page
-			$(function() {
-				$('a[data-toggle="tab"]').on('click', function(e) {
-					window.localStorage.setItem('activeTab', $(e.target).attr('href'));
-				});
-				var activeTab = window.localStorage.getItem('activeTab');
-				if (activeTab) {
-					$('.admin-tabs-list li a[href="' + activeTab + '"]').tab('show');
-					//window.localStorage.removeItem("activeTab");
-				}
+		// Open current tab after refresh page
+		$(function() {
+			$('a[data-toggle="tab"]').on('click', function(e) {
+				window.localStorage.setItem('activeTab', $(e.target).attr('href'));
 			});
+			var activeTab = window.localStorage.getItem('activeTab');
+			if (activeTab) {
+				$('.admin-tabs-list li a[href="' + activeTab + '"]').tab('show');
+				//window.localStorage.removeItem("activeTab");
+			}
+		});
 		</script>
 		<?php
 		endif; // If $tabs
