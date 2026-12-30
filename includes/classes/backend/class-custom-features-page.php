@@ -41,6 +41,7 @@ class Custom_Features_Page extends Add_Page {
 			'menu_slug'     => 'custom-features',
 			'parent_slug'   => 'options-general.php',
 			'position'      => 8,
+			'add_help'      => true,
 			'tabs_hashtags' => true
 		];
 
@@ -141,5 +142,55 @@ class Custom_Features_Page extends Add_Page {
 	 */
 	public function tools_tab() {
 		include SCP_PATH . 'views/backend/forms/partials/settings-admin-tools.php';
+	}
+
+	/**
+	 * Help tabs
+	 *
+	 * Adds tabs to the contextual help section.
+	 *
+	 * @since  1.0.0
+	 * @access public
+	 * @return void
+	 */
+	public function help() {
+
+		// Get the current screen object.
+		$screen = get_current_screen();
+
+		// More information tab.
+		$screen->add_help_tab( [
+			'id'       => 'overview',
+			'title'    => __( 'Overview', 'sitecore' ),
+			'content'  => null,
+			'callback' => [ $this, 'overview' ]
+		] );
+
+		// Add a help sidebar.
+		$screen->set_help_sidebar(
+			$this->sidebar()
+		);
+	}
+
+	/**
+	 * Overview tab
+	 *
+	 * @since  1.0.0
+	 * @access public
+	 * @return void
+	 */
+	public function overview() {
+		include_once SCP_PATH . 'views/backend/help/custom-features-overview.php';
+	}
+
+	/**
+	 * Help sidebar
+	 *
+	 * @since  1.0.0
+	 * @access protected
+	 * @return mixed Returns the content of the sidebar.
+	 */
+	protected function sidebar() {
+		return '';
 	}
 }
