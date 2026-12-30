@@ -82,16 +82,10 @@ function content_settings() {}
 function developer_settings() {
 
 	$sections = new Settings_Class\Settings_Sections_Developer;
-	$tools    = new Settings_Class\Settings_Fields_Developer;
-	$content  = new Settings_Class\Settings_Fields_Developer_Content;
-	$users    = new Settings_Class\Settings_Fields_Developer_Users;
-	$page     = new Backend_Class\Developer_Settings_Page;
+	$tools    = new Settings_Class\Settings_Fields_Tools;
 
 	$sections -> sections();
 	$tools    -> fields();
-	$content  -> fields();
-	$users    -> fields();
-	$page     -> add_page();
 }
 
 /**

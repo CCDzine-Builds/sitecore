@@ -29,7 +29,7 @@ class Admin_Settings_Page extends Add_Page {
 		$labels = [
 			'page_title'  => __( 'Site Content & Admin', 'sitecore' ),
 			'menu_title'  => __( 'Content & Admin', 'sitecore' ),
-			'description' => __( 'Customize the content and user interfaces of administration pages.' )
+			'description' => __( 'Customize the content and user interfaces of administration pages. Manage users and development features.' )
 		];
 
 		$options = [
@@ -84,6 +84,15 @@ class Admin_Settings_Page extends Add_Page {
 			'content'    => '',
 			'callback'   => [ $this, 'users_tab' ]
 		] );
+
+		$this->add_content_tab( [
+			'id'         => 'tools',
+			'capability' => 'manage_options',
+			'tab'        => __( 'Tools' ),
+			'heading'    => __( 'Website Tools' ),
+			'content'    => '',
+			'callback'   => [ $this, 'tools_tab' ]
+		] );
 	}
 
 	/**
@@ -117,5 +126,16 @@ class Admin_Settings_Page extends Add_Page {
 	 */
 	public function users_tab() {
 		include SCP_PATH . 'views/backend/forms/partials/settings-admin-users.php';
+	}
+
+	/**
+	 * Tools tab callback
+	 *
+	 * @since  1.0.0
+	 * @access public
+	 * @return mixed Returns the tab content.
+	 */
+	public function tools_tab() {
+		include SCP_PATH . 'views/backend/forms/partials/settings-admin-tools.php';
 	}
 }

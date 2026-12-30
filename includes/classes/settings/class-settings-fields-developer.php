@@ -15,7 +15,7 @@ use function SiteCore\Core\{
 	can_fse
 };
 
-class Settings_Fields_Developer extends Settings_Fields {
+class Settings_Fields_Tools extends Settings_Fields {
 
 	/**
 	 * Constructor method

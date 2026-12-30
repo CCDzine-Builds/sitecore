@@ -67,6 +67,34 @@ settings_fields( 'options-admin' );
 					<?php $settings->enable_link_manager_callback(); ?>
 				</td>
 			</tr>
+			<tr class="admin-field">
+				<th scope="row"><?php _e( 'Enable Translations', 'sitecore' ); ?></th>
+				<td>
+					<?php $settings->enable_text_domain_callback(); ?>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+</fieldset>
+
+<fieldset id="content-settings-seo" class="tabs-fieldset">
+
+	<legend class="tabs-legend"><?php _e( 'Search Engines', 'sitecore' ); ?></legend>
+
+	<table class="form-table" role="presentation">
+		<tbody>
+			<tr class="admin-field">
+				<th scope="row"><?php _e( 'Enable Meta Tags', 'sitecore' ); ?></th>
+				<td>
+					<?php $settings->enable_meta_tags_callback(); ?>
+				</td>
+			</tr>
+			<tr class="admin-field">
+				<th scope="row"><?php _e( 'Enable Structured Data', 'sitecore' ); ?></th>
+				<td>
+					<?php $settings->enable_structured_data_callback(); ?>
+				</td>
+			</tr>
 		</tbody>
 	</table>
 </fieldset>

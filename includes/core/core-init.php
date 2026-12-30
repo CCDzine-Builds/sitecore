@@ -83,6 +83,15 @@ function setup() {
 
 	// Disable WordPress administration email verification prompt.
 	add_filter( 'admin_email_check_interval', '__return_false' );
+
+	// Disable AI.
+	// add_filter( 'wp_supports_ai', '__return_false' );
+	// add_filter( 'wp_ai_client_prevent_prompt', '__return_true' );
+	/*
+	add_action( 'admin_menu', function () {
+		remove_submenu_page( 'options-general.php', 'options-connectors.php' );
+	});
+	*/
 }
 
 /**
