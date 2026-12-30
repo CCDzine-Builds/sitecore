@@ -26,7 +26,7 @@ class Settings_Sections_Tools extends Settings_Sections {
 				'id'       => 'scp-options-tools-core',
 				'title'    => '',
 				'callback' => '',
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'args'     => [
 					'before_section' => '',
 					'after_section'  => '',
@@ -37,7 +37,7 @@ class Settings_Sections_Tools extends Settings_Sections {
 				'id'       => 'scp-options-tools-developer',
 				'title'    => '',
 				'callback' => '',
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'args'     => [
 					'before_section' => '',
 					'after_section'  => '',

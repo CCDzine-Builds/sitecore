@@ -18,7 +18,7 @@ use function SiteCore\Core\{
 
 $settings = new Settings\Settings_Fields_Tools;
 
-settings_fields( 'options-admin' );
+settings_fields( 'custom-features' );
 
 ?>
 <?php do_action( 'scp_before_admin_users_settings' ); ?>

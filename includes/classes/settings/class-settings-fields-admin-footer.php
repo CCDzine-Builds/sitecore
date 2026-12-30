@@ -28,7 +28,7 @@ class Settings_Fields_Admin_Footer extends Settings_Fields {
 				'id'       => 'enable_custom_admin_footer',
 				'title'    => __( 'Enable Custom Footer', 'sitecore' ),
 				'callback' => [ $this, 'enable_custom_admin_footer_callback' ],
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'section'  => 'scp-settings-section-admin-footer',
 				'type'     => 'checkbox',
 				'args'     => [

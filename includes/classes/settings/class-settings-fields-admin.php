@@ -27,7 +27,7 @@ class Settings_Fields_Admin extends Settings_Fields {
 			[
 				'id'       => 'admin_menu_menus_top',
 				'title'    => __( 'Navigation Link', 'sitecore' ),
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'section'  => 'scp-settings-section-admin-menu',
 				'type'     => 'checkbox',
 				'args'     => [
@@ -39,7 +39,7 @@ class Settings_Fields_Admin extends Settings_Fields {
 			[
 				'id'       => 'admin_menu_widgets_top',
 				'title'    => __( 'Widgets Link', 'sitecore' ),
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'section'  => 'scp-settings-section-admin-menu',
 				'type'     => 'checkbox',
 				'args'     => [
@@ -51,7 +51,7 @@ class Settings_Fields_Admin extends Settings_Fields {
 			[
 				'id'       => 'admin_menu_nav_blocks',
 				'title'    => __( 'Navigation Blocks', 'sitecore' ),
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'section'  => 'scp-settings-section-admin-menu',
 				'type'     => 'checkbox',
 				'args'     => [
@@ -63,7 +63,7 @@ class Settings_Fields_Admin extends Settings_Fields {
 			[
 				'id'       => 'admin_menu_reuse_blocks',
 				'title'    => __( 'Reusable Blocks', 'sitecore' ),
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'section'  => 'scp-settings-section-admin-menu',
 				'type'     => 'checkbox',
 				'args'     => [
@@ -75,7 +75,7 @@ class Settings_Fields_Admin extends Settings_Fields {
 			[
 				'id'       => 'admin_menu_custom_order',
 				'title'    => __( 'Custom Order', 'sitecore' ),
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'section'  => 'scp-settings-section-admin-menu',
 				'type'     => 'checkbox',
 				'args'     => [

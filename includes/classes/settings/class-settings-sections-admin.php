@@ -26,7 +26,7 @@ class Settings_Sections_Admin extends Settings_Sections {
 				'id'       => 'scp-settings-section-admin-menu',
 				'title'    => __( 'Menu Settings', 'sitecore' ),
 				'callback' => '',
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'args'     => [
 					'before_section' => '',
 					'after_section'  => '',
@@ -37,7 +37,7 @@ class Settings_Sections_Admin extends Settings_Sections {
 				'id'       => 'scp-settings-section-admin-dashboard',
 				'title'    => __( 'Dashboard Settings', 'sitecore' ),
 				'callback' => '',
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'args'     => [
 					'before_section' => '',
 					'after_section'  => '',
@@ -48,7 +48,7 @@ class Settings_Sections_Admin extends Settings_Sections {
 				'id'       => 'scp-settings-section-admin-content',
 				'title'    => __( 'Content Settings', 'sitecore' ),
 				'callback' => '',
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'args'     => [
 					'before_section' => '',
 					'after_section'  => '',
@@ -59,7 +59,7 @@ class Settings_Sections_Admin extends Settings_Sections {
 				'id'       => 'scp-settings-section-admin-forms',
 				'title'    => __( 'Form Settings', 'sitecore' ),
 				'callback' => '',
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'args'     => [
 					'before_section' => '',
 					'after_section'  => '',
@@ -70,7 +70,7 @@ class Settings_Sections_Admin extends Settings_Sections {
 				'id'       => 'scp-settings-section-admin-toolbar',
 				'title'    => __( 'Toolbar Settings', 'sitecore' ),
 				'callback' => '',
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'args'     => [
 					'before_section' => '',
 					'after_section'  => '',
@@ -81,7 +81,7 @@ class Settings_Sections_Admin extends Settings_Sections {
 				'id'       => 'scp-settings-section-admin-header',
 				'title'    => __( 'Header Settings', 'sitecore' ),
 				'callback' => '',
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'args'     => [
 					'before_section' => '',
 					'after_section'  => '',
@@ -92,7 +92,7 @@ class Settings_Sections_Admin extends Settings_Sections {
 				'id'       => 'scp-settings-section-admin-users',
 				'title'    => __( 'User Settings', 'sitecore' ),
 				'callback' => '',
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'args'     => [
 					'before_section' => '',
 					'after_section'  => '',

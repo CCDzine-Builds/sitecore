@@ -26,7 +26,7 @@ class Settings_Fields_Content extends Settings_Fields {
 				'id'       => 'remove_blog',
 				'title'    => __( 'Remove Blog', 'sitecore' ),
 				'callback' => [ $this, 'remove_blog_callback' ],
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'section'  => 'scp-settings-section-admin-content',
 				'type'     => 'checkbox',
 				'args'     => [
@@ -38,7 +38,7 @@ class Settings_Fields_Content extends Settings_Fields {
 				'id'       => 'type_tax_sort_order',
 				'title'    => __( 'Post Types & Taxonomies Sort Order', 'sitecore' ),
 				'callback' => [ $this, 'type_tax_sort_order_callback' ],
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'section'  => 'scp-settings-section-admin-content',
 				'type'     => 'checkbox',
 				'args'     => [
@@ -50,7 +50,7 @@ class Settings_Fields_Content extends Settings_Fields {
 				'id'       => 'disable_block_widgets',
 				'title'    => __( 'Disable Block Widgets', 'sitecore' ),
 				'callback' => [ $this, 'disable_block_widgets_callback' ],
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'section'  => 'scp-settings-section-admin-content',
 				'type'     => 'checkbox',
 				'args'     => [
@@ -62,7 +62,7 @@ class Settings_Fields_Content extends Settings_Fields {
 				'id'       => 'enable_link_manager',
 				'title'    => __( 'Enable Classic Links', 'sitecore' ),
 				'callback' => [ $this, 'enable_link_manager_callback' ],
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'section'  => 'scp-settings-section-admin-content',
 				'type'     => 'checkbox',
 				'args'     => [
@@ -74,7 +74,7 @@ class Settings_Fields_Content extends Settings_Fields {
 				'id'       => 'enable_text_domain',
 				'title'    => __( 'Enable Translations', 'sitecore' ),
 				'callback' => [ $this, 'enable_text_domain_callback' ],
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'section'  => 'scp-settings-section-admin-content',
 				'type'     => 'checkbox',
 				'args'     => [
@@ -86,7 +86,7 @@ class Settings_Fields_Content extends Settings_Fields {
 				'id'       => 'enable_meta_tags',
 				'title'    => __( 'Enable Meta Tags', 'sitecore' ),
 				'callback' => [ $this, 'enable_meta_tags_callback' ],
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'section'  => 'scp-settings-section-admin-content',
 				'type'     => 'checkbox',
 				'args'     => [
@@ -98,7 +98,7 @@ class Settings_Fields_Content extends Settings_Fields {
 				'id'       => 'enable_structured_data',
 				'title'    => __( 'Enable Structured Data', 'sitecore' ),
 				'callback' => [ $this, 'enable_structured_data_callback' ],
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'section'  => 'scp-settings-section-admin-content',
 				'type'     => 'checkbox',
 				'args'     => [
@@ -113,7 +113,7 @@ class Settings_Fields_Content extends Settings_Fields {
 				'id'       => 'posts_to_news',
 				'title'    => __( 'Change Posts to News', 'sitecore' ),
 				'callback' => [ $this, 'posts_to_news_callback' ],
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'section'  => 'scp-settings-section-admin-content',
 				'type'     => 'checkbox',
 				'args'     => [

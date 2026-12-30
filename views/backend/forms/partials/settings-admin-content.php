@@ -14,7 +14,7 @@ use SiteCore\Classes\Settings as Settings;
 
 $settings = new Settings\Settings_Fields_Content;
 
-settings_fields( 'options-admin' );
+settings_fields( 'custom-features' );
 
 ?>
 <?php do_action( 'scp_before_content_settings' ); ?>

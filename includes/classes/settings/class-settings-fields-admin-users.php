@@ -28,7 +28,7 @@ class Settings_Fields_Admin_Users extends Settings_Fields {
 				'id'       => 'enable_multi_user_roles',
 				'title'    => __( 'Multiple User Roles', 'sitecore' ),
 				'callback' => [ $this, 'enable_multi_user_roles_callback' ],
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'section'  => 'scp-settings-section-admin-users',
 				'type'     => 'checkbox',
 				'args'     => [
@@ -40,7 +40,7 @@ class Settings_Fields_Admin_Users extends Settings_Fields {
 				'id'       => 'enable_user_avatars',
 				'title'    => __( 'Custom User Avatars', 'sitecore' ),
 				'callback' => [ $this, 'enable_user_avatars_callback' ],
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'section'  => 'scp-settings-section-admin-users',
 				'type'     => 'checkbox',
 				'args'     => [
@@ -52,7 +52,7 @@ class Settings_Fields_Admin_Users extends Settings_Fields {
 				'id'       => 'disable_admin_color_schemes',
 				'title'    => __( 'Disable Admin Color Schemes', 'sitecore' ),
 				'callback' => [ $this, 'disable_admin_color_schemes_callback' ],
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'section'  => 'scp-settings-section-admin-users',
 				'type'     => 'checkbox',
 				'args'     => [
@@ -64,7 +64,7 @@ class Settings_Fields_Admin_Users extends Settings_Fields {
 				'id'       => 'disable_user_toolbar',
 				'title'    => __( 'Disable Toolbar', 'sitecore' ),
 				'callback' => [ $this, 'disable_user_toolbar_callback' ],
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'section'  => 'scp-settings-section-admin-users',
 				'type'     => 'checkbox',
 				'args'     => [
@@ -76,7 +76,7 @@ class Settings_Fields_Admin_Users extends Settings_Fields {
 				'id'       => 'email_from_name',
 				'title'    => __( 'Email From Text', 'sitecore' ),
 				'callback' => [ $this, 'email_from_name_callback' ],
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'section'  => 'scp-settings-section-admin-users',
 				'type'     => 'checkbox',
 				'args'     => [

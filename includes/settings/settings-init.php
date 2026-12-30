@@ -53,7 +53,7 @@ function admin_settings() {
 	$header    = new Settings_Class\Settings_Fields_Admin_Header;
 	$admin     = new Settings_Class\Settings_Fields_Admin;
 	$users     = new Settings_Class\Settings_Fields_Admin_Users;
-	$page      = new Backend_Class\Admin_Settings_Page;
+	$page      = new Backend_Class\Custom_Features_Page;
 
 	$sections  -> sections();
 	$dashboard -> fields();

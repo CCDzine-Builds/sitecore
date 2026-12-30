@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	die;
 }
 
-class Admin_Settings_Page extends Add_Page {
+class Custom_Features_Page extends Add_Page {
 
 	/**
 	 * Constructor method
@@ -27,14 +27,18 @@ class Admin_Settings_Page extends Add_Page {
 	public function __construct() {
 
 		$labels = [
-			'page_title'  => __( 'Site Content & Admin', 'sitecore' ),
-			'menu_title'  => __( 'Content & Admin', 'sitecore' ),
-			'description' => __( 'Customize the content and user interfaces of administration pages. Manage users and development features.' )
+			'page_title'  => __( 'Custom Website Features', 'sitecore' ),
+			'menu_title'  => __( 'Features', 'sitecore' ),
+			'description' => sprintf(
+				__( 'These options are from the <a href="%s" target="_blank" rel="noopener noreferrer">%s</a> plugin developed specifically for this website.' ),
+				SCP_CONFIG['plugin_url'],
+				SCP_CONFIG['plugin_name']
+			)
 		];
 
 		$options = [
 			'settings'      => true,
-			'menu_slug'     => 'options-admin',
+			'menu_slug'     => 'custom-features',
 			'parent_slug'   => 'options-general.php',
 			'position'      => 8,
 			'tabs_hashtags' => true

@@ -24,15 +24,15 @@ if ( 'block' == $editor_replace || ( 'tinymce' == $editor_replace && 'allow' == 
 	$show_blocks = true;
 }
 
-settings_fields( 'options-admin' );
+settings_fields( 'custom-features' );
 
 ?>
 <div>
 	<?php do_action( 'scp_before_network_admin_menu_settings' ); ?>
 	<table class="form-table" role="presentation">
 		<?php
-		settings_fields( 'options-admin' );
-		do_settings_fields( 'options-admin', 'scp-settings-section-network-admin-menu' );
+		settings_fields( 'custom-features' );
+		do_settings_fields( 'custom-features', 'scp-settings-section-network-admin-menu' );
 		?>
 	</table>
 	<?php do_action( 'scp_after_network_admin_menu_settings' ); ?>

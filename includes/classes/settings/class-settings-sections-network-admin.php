@@ -26,7 +26,7 @@ class Settings_Sections_Network_Admin extends Settings_Sections {
 				'id'       => 'scp-settings-section-network-admin-menu',
 				'title'    => __( 'Menu Settings', 'sitecore' ),
 				'callback' => '',
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'args'     => [
 					'before_section' => '',
 					'after_section'  => '',
@@ -37,7 +37,7 @@ class Settings_Sections_Network_Admin extends Settings_Sections {
 				'id'       => 'scp-settings-section-network-admin-dashboard',
 				'title'    => __( 'Dashboard Settings', 'sitecore' ),
 				'callback' => '',
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'args'     => [
 					'before_section' => '',
 					'after_section'  => '',

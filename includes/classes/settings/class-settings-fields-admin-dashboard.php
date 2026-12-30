@@ -27,7 +27,7 @@ class Settings_Fields_Admin_Dashboard extends Settings_Fields {
 			[
 				'id'       => 'enable_custom_dashboard',
 				'title'    => __( 'Custom Dashboard', 'sitecore' ),
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'section'  => 'scp-settings-section-admin-dashboard',
 				'type'     => 'checkbox',
 				'args'     => [

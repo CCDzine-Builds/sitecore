@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	die;
 }
 
-class Network_Admin_Settings_Page extends Add_Page {
+class Network_Custom_Features_Page extends Add_Page {
 
 	/**
 	 * Constructor method

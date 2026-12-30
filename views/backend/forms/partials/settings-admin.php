@@ -27,7 +27,7 @@ if ( 'block' == $editor_replace || ( 'tinymce' == $editor_replace && 'allow' == 
 	$show_blocks = true;
 }
 
-settings_fields( 'options-admin' );
+settings_fields( 'custom-features' );
 
 ?>
 <?php do_action( 'scp_before_admin_settings' ); ?>
@@ -73,7 +73,7 @@ settings_fields( 'options-admin' );
 
 	<table class="form-table" role="presentation">
 		<?php
-		do_settings_fields( 'options-admin',
+		do_settings_fields( 'custom-features',
 		'scp-settings-section-admin-dashboard' );
 		?>
 	</table>
@@ -94,7 +94,7 @@ if ( ! get_theme_mod( SCP_THEME_PREFIX . 'admin_header' ) ) : ?>
 
 	<table class="form-table" role="presentation">
 		<?php
-		do_settings_fields( 'options-admin',
+		do_settings_fields( 'custom-features',
 		'scp-settings-section-admin-header' );
 		?>
 	</table>
@@ -107,7 +107,7 @@ if ( ! get_theme_mod( SCP_THEME_PREFIX . 'admin_header' ) ) : ?>
 
 	<table class="form-table" role="presentation">
 		<?php
-		do_settings_fields( 'options-admin',
+		do_settings_fields( 'custom-features',
 		'scp-settings-section-admin-footer' );
 		?>
 	</table>

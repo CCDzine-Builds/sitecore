@@ -28,7 +28,7 @@ class Settings_Fields_Admin_Header extends Settings_Fields {
 				'id'       => 'enable_custom_admin_header',
 				'title'    => __( 'Enable Custom Header', 'sitecore' ),
 				'callback' => [ $this, 'enable_custom_admin_header_callback' ],
-				'page'     => 'options-admin',
+				'page'     => 'custom-features',
 				'section'  => 'scp-settings-section-admin-header',
 				'type'     => 'checkbox',
 				'args'     => [

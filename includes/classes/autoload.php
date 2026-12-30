@@ -232,8 +232,8 @@ function admin() {
 		ns( 'Admin', 'Sample_Subpage' )          => f( 'backend', 'sample-subpage.php' ),
 		ns( 'Admin', 'Sample_Network_Subpage' )  => f( 'backend', 'sample-network-subpage.php' ),
 		ns( 'Admin', 'Dashboard_Tabs_ACF' )      => f( 'backend', 'dashboard-tabs-acf.php' ),
-		ns( 'Admin', 'Admin_Settings_Page' )     => f( 'backend', 'admin-settings-page.php' ),
-		ns( 'Admin', 'Network_Admin_Settings_Page' ) => f( 'backend', 'network-admin-settings-page.php' ),
+		ns( 'Admin', 'Custom_Features_Page' )     => f( 'backend', 'custom-features-page.php' ),
+		ns( 'Admin', 'Network_Custom_Features_Page' ) => f( 'backend', 'network-admin-settings-page.php' ),
 		ns( 'Admin', 'Manage_Website_Page' )     => f( 'backend', 'manage-website-page.php' ),
 		ns( 'Admin', 'Sample_ACF_Options' )      => f( 'backend', 'sample-acf-options.php' ),
 		ns( 'Admin', 'Sample_ACF_Suboptions' )   => f( 'backend', 'sample-acf-suboptions.php' )

@@ -28,7 +28,7 @@ class Settings_Fields_Tools extends Settings_Fields {
 
 		$register = [
 			'serialize' => false,
-			'page'      => 'options-admin',
+			'page'      => 'custom-features',
 			'section'   => 'scp-options-tools'
 		];
 
