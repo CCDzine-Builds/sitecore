@@ -73,6 +73,18 @@ class Settings_Fields_Tools extends Settings_Fields {
 				]
 			],
 			[
+				'id'       => 'disable_ai',
+				'title'    => __( 'Disable AI', 'sitecore' ),
+				'callback' => [ $this, 'disable_ai_callback' ],
+				'page'     => $register['page'],
+				'section'  => $register['section'],
+				'type'     => 'checkbox',
+				'args'     => [
+					'description' => __( 'Disable the AI features of this website.', 'sitecore' ),
+					'class'       => 'admin-field'
+				]
+			],
+			[
 				'id'       => 'disable_site_health',
 				'title'    => __( 'Disable Site Health', 'sitecore' ),
 				'callback' => [ $this, 'disable_site_health_callback' ],
@@ -208,6 +220,24 @@ class Settings_Fields_Tools extends Settings_Fields {
 			$option = false;
 		}
 		return apply_filters( 'scp_customizer_reset', $option );
+	}
+
+	/**
+	 * Sanitize Disable AI field
+	 *
+	 * @since  1.0.0
+	 * @access public
+	 * @return boolean
+	 */
+	public function disable_ai_sanitize() {
+
+		$option = get_option( 'disable_ai', false );
+		if ( true == $option ) {
+			$option = true;
+		} else {
+			$option = false;
+		}
+		return apply_filters( 'disable_ai', $option );
 	}
 
 	/**
@@ -407,6 +437,44 @@ class Settings_Fields_Tools extends Settings_Fields {
 	}
 
 	/**
+	 * Disable AI field callback
+	 *
+	 * @since  1.0.0
+	 * @access public
+	 * @return void
+	 */
+	public function disable_ai_callback() {
+
+		$fields   = $this->settings_fields;
+		$order    = 3;
+		$field_id = $fields[$order]['id'];
+		$option   = $this->disable_ai_sanitize();
+
+		$html = sprintf(
+			'<fieldset><legend class="screen-reader-text">%s</legend>',
+			$fields[$order]['title']
+		);
+		$html .= sprintf(
+			'<label for="%s">',
+			$field_id
+		);
+		$html .= sprintf(
+			'<input type="checkbox" id="%s" name="%s" value="1" %s /> %s',
+			$field_id,
+			$field_id,
+			checked( 1, $option, false ),
+			$fields[$order]['args']['description']
+		);
+		$html .= '</label></fieldset>';
+		$html .= sprintf(
+			'<p class="description">%s</p>',
+			__( 'Disables all of the AI functionality added since WordPress 7.0.', 'sitecore' )
+		);
+
+		echo $html;
+	}
+
+	/**
 	 * Disable Site Health field callback
 	 *
 	 * @since  1.0.0
@@ -416,7 +484,7 @@ class Settings_Fields_Tools extends Settings_Fields {
 	public function disable_site_health_callback() {
 
 		$fields   = $this->settings_fields;
-		$order    = 3;
+		$order    = 4;
 		$field_id = $fields[$order]['id'];
 		$option   = $this->disable_site_health_sanitize();
 
@@ -454,7 +522,7 @@ class Settings_Fields_Tools extends Settings_Fields {
 	public function disable_floc_callback() {
 
 		$fields   = $this->settings_fields;
-		$order    = 4;
+		$order    = 5;
 		$field_id = $fields[$order]['id'];
 		$option   = $this->disable_floc_sanitize();
 
@@ -492,7 +560,7 @@ class Settings_Fields_Tools extends Settings_Fields {
 	public function enable_sample_files_callback() {
 
 		$fields   = $this->settings_fields;
-		$order    = 5;
+		$order    = 6;
 		$field_id = $fields[$order]['id'];
 		$option   = $this->enable_sample_files_sanitize();
 
@@ -526,7 +594,7 @@ class Settings_Fields_Tools extends Settings_Fields {
 	public function customizer_reset_callback() {
 
 		$fields   = $this->settings_fields;
-		$order    = 6;
+		$order    = 7;
 		$field_id = $fields[$order]['id'];
 		$option   = $this->customizer_reset_sanitize();
 

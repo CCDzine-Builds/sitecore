@@ -36,6 +36,12 @@ settings_fields( 'custom-features' );
 				</td>
 			</tr>
 			<tr class="admin-field">
+				<th scope="row"><?php _e( 'Disable AI', 'sitecore' ); ?></th>
+				<td>
+					<?php $settings->disable_ai_callback(); ?>
+				</td>
+			</tr>
+			<tr class="admin-field">
 				<th scope="row"><?php _e( 'Disable Site Health', 'sitecore' ); ?></th>
 				<td>
 					<?php $settings->disable_site_health_callback(); ?>
