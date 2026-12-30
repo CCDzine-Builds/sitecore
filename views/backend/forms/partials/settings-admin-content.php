@@ -56,9 +56,15 @@ settings_fields( 'custom-features' );
 			</tr>
 			<?php endif; ?>
 			<tr class="admin-field">
-				<th scope="row"><?php _e( 'Disable Block Widgets', 'sitecore' ); ?></th>
+				<th scope="row"><?php _e( 'Enable Classic Editor', 'sitecore' ); ?></th>
 				<td>
-					<?php $settings->disable_block_widgets_callback(); ?>
+					<?php $settings->enable_tinymce_editor_callback(); ?>
+				</td>
+			</tr>
+			<tr class="admin-field">
+				<th scope="row"><?php _e( 'Enable Classic Widgets', 'sitecore' ); ?></th>
+				<td>
+					<?php $settings->enable_classic_widgets_callback(); ?>
 				</td>
 			</tr>
 			<tr class="admin-field">

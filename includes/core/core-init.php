@@ -59,11 +59,11 @@ function setup() {
 	}
 
 	// Disable block widgets.
-	if ( get_option( 'disable_block_widgets', true ) ) {
+	if ( get_option( 'enable_classic_widgets', true ) ) {
 		add_filter( 'gutenberg_use_widgets_block_editor', '__return_false' );
 		add_filter( 'use_widgets_block_editor', '__return_false' );
 	}
-	if ( defined( 'SCP_DISABLE_BLOCK_WIDGETS' ) && SCP_DISABLE_BLOCK_WIDGETS ) {
+	if ( defined( 'SCP_ENABLE_CLASSIC_WIDGETS' ) && SCP_ENABLE_CLASSIC_WIDGETS ) {
 		add_filter( 'gutenberg_use_widgets_block_editor', '__return_false' );
 		add_filter( 'use_widgets_block_editor', '__return_false' );
 	}
@@ -83,15 +83,6 @@ function setup() {
 
 	// Disable WordPress administration email verification prompt.
 	add_filter( 'admin_email_check_interval', '__return_false' );
-
-	// Disable AI.
-	// add_filter( 'wp_supports_ai', '__return_false' );
-	// add_filter( 'wp_ai_client_prevent_prompt', '__return_true' );
-	/*
-	add_action( 'admin_menu', function () {
-		remove_submenu_page( 'options-general.php', 'options-connectors.php' );
-	});
-	*/
 }
 
 /**
@@ -115,7 +106,9 @@ function classes() {
 	 */
 	if ( ! is_classicpress() ) {
 		if ( ! is_plugin_active( 'classic-editor/classic-editor.php' ) ) {
-			new Core_Class\Editor_Options;
+			if ( get_option( 'enable_tinymce_editor', true ) ) {
+				new Core_Class\Editor_Options;
+			}
 		}
 	}
 }

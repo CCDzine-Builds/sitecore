@@ -46,10 +46,22 @@ class Settings_Fields_Content extends Settings_Fields {
 					'class'       => 'content-field'
 				]
 			],
-						[
-				'id'       => 'disable_block_widgets',
-				'title'    => __( 'Disable Block Widgets', 'sitecore' ),
-				'callback' => [ $this, 'disable_block_widgets_callback' ],
+			[
+				'id'       => 'enable_tinymce_editor',
+				'title'    => __( 'Enable Classic Editor', 'sitecore' ),
+				'callback' => [ $this, 'enable_tinymce_editor_callback' ],
+				'page'     => 'custom-features',
+				'section'  => 'scp-settings-section-admin-content',
+				'type'     => 'checkbox',
+				'args'     => [
+					'description' => __( 'Check to disable the block editor in favor of the rich text editor.', 'sitecore' ),
+					'class'       => 'content-field'
+				]
+			],
+			[
+				'id'       => 'enable_classic_widgets',
+				'title'    => __( 'Enable Classic Widgets', 'sitecore' ),
+				'callback' => [ $this, 'enable_classic_widgets_callback' ],
 				'page'     => 'custom-features',
 				'section'  => 'scp-settings-section-admin-content',
 				'type'     => 'checkbox',
@@ -105,10 +117,7 @@ class Settings_Fields_Content extends Settings_Fields {
 					'description' => __( 'Add frontend structured data to the head.', 'sitecore' ),
 					'class'       => 'admin-field'
 				]
-			]
-		];
-
-		$news = [
+			],
 			[
 				'id'       => 'posts_to_news',
 				'title'    => __( 'Change Posts to News', 'sitecore' ),
@@ -120,12 +129,8 @@ class Settings_Fields_Content extends Settings_Fields {
 					'description' => __( 'Check to change blog posts to news posts.', 'sitecore' ),
 					'class'       => 'content-field'
 				]
-			],
+			]
 		];
-
-		if ( ! get_option( 'remove_blog' ) ) {
-			$fields = array_merge( $fields, $news );
-		}
 
 		parent :: __construct(
 			null,
@@ -170,21 +175,39 @@ class Settings_Fields_Content extends Settings_Fields {
 	}
 
 	/**
+	 * Enable Classic Editor field
+	 *
+	 * @since  1.0.0
+	 * @access public
+	 * @return boolean
+	 */
+	public function enable_tinymce_editor_sanitize() {
+
+		$option = get_option( 'enable_tinymce_editor', true );
+		if ( true == $option ) {
+			$option = true;
+		} else {
+			$option = false;
+		}
+		return apply_filters( 'scp_enable_tinymce_editor', $option );
+	}
+
+	/**
 	 * Sanitize Block Widgets field
 	 *
 	 * @since  1.0.0
 	 * @access public
 	 * @return boolean
 	 */
-	public function disable_block_widgets_sanitize() {
+	public function enable_classic_widgets_sanitize() {
 
-		$option = get_option( 'disable_block_widgets', true );
+		$option = get_option( 'enable_classic_widgets', true );
 		if ( true == $option ) {
 			$option = true;
 		} else {
 			$option = false;
 		}
-		return apply_filters( 'scp_disable_block_widgets', $option );
+		return apply_filters( 'scp_enable_classic_widgets', $option );
 	}
 
 	/**
@@ -346,18 +369,52 @@ class Settings_Fields_Content extends Settings_Fields {
 	}
 
 	/**
+	 * Classic editor field callback
+	 *
+	 * @since  1.0.0
+	 * @access public
+	 * @return void
+	 */
+	public function enable_tinymce_editor_callback() {
+
+		$fields   = $this->settings_fields;
+		$order    = 2;
+		$field_id = $fields[$order]['id'];
+		$option   = $this->enable_tinymce_editor_sanitize();
+
+		$html = sprintf(
+			'<fieldset><legend class="screen-reader-text">%s</legend>',
+			$fields[$order]['title']
+		);
+		$html .= sprintf(
+			'<label for="%s">',
+			$field_id
+		);
+		$html .= sprintf(
+			'<input type="checkbox" id="%s" name="%s" value="1" %s /> %s',
+			$field_id,
+			$field_id,
+			checked( 1, $option, false ),
+			$fields[$order]['args']['description']
+		);
+		$html .= '</label></fieldset>';
+
+		echo $html;
+	}
+
+	/**
 	 * Block widgets field callback
 	 *
 	 * @since  1.0.0
 	 * @access public
 	 * @return void
 	 */
-	public function disable_block_widgets_callback() {
+	public function enable_classic_widgets_callback() {
 
 		$fields   = $this->settings_fields;
-		$order    = 2;
+		$order    = 3;
 		$field_id = $fields[$order]['id'];
-		$option   = $this->disable_block_widgets_sanitize();
+		$option   = $this->enable_classic_widgets_sanitize();
 
 		$html = sprintf(
 			'<fieldset><legend class="screen-reader-text">%s</legend>',
@@ -389,7 +446,7 @@ class Settings_Fields_Content extends Settings_Fields {
 	public function enable_link_manager_callback() {
 
 		$fields   = $this->settings_fields;
-		$order    = 3;
+		$order    = 4;
 		$field_id = $fields[$order]['id'];
 		$option   = $this->enable_link_manager_sanitize();
 
@@ -429,7 +486,7 @@ class Settings_Fields_Content extends Settings_Fields {
 	public function enable_text_domain_callback() {
 
 		$fields   = $this->settings_fields;
-		$order    = 4;
+		$order    = 5;
 		$field_id = $fields[$order]['id'];
 		$option   = $this->enable_text_domain_sanitize();
 
@@ -467,7 +524,7 @@ class Settings_Fields_Content extends Settings_Fields {
 	public function enable_meta_tags_callback() {
 
 		$fields   = $this->settings_fields;
-		$order    = 5;
+		$order    = 6;
 		$field_id = $fields[$order]['id'];
 		$option   = $this->enable_meta_tags_sanitize();
 
@@ -505,7 +562,7 @@ class Settings_Fields_Content extends Settings_Fields {
 	public function enable_structured_data_callback() {
 
 		$fields   = $this->settings_fields;
-		$order    = 6;
+		$order    = 7;
 		$field_id = $fields[$order]['id'];
 		$option   = $this->enable_structured_data_sanitize();
 
@@ -539,7 +596,7 @@ class Settings_Fields_Content extends Settings_Fields {
 	public function posts_to_news_callback() {
 
 		$fields   = $this->settings_fields;
-		$order    = 7;
+		$order    = 8;
 		$field_id = $fields[$order]['id'];
 		$option   = $this->posts_to_news_sanitize();
 
