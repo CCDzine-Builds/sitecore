@@ -66,7 +66,7 @@ class Custom_Features_Page extends Add_Page {
 			'id'         => 'admin',
 			'capability' => 'manage_options',
 			'tab'        => __( 'Admin' ),
-			'heading'    => __( 'Admin Screens' ),
+			'heading'    => __( 'Website Admin' ),
 			'content'    => '',
 			'callback'   => [ $this, 'admin_tab' ]
 		] );
