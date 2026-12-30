@@ -11,12 +11,15 @@
 namespace SiteCore\Views\Admin;
 
 use SiteCore\Classes\Settings as Settings;
+use SiteCore\Compatibility as Compat;
+
 use function SiteCore\Core\{
 	is_classicpress,
 	can_fse
 };
 
-$settings = new Settings\Settings_Fields_Admin;
+$settings  = new Settings\Settings_Fields_Admin;
+$dashboard = new Settings\Settings_Fields_Admin_Dashboard;
 
 // Determine whether blocks are used.
 $editor_replace     = get_option( 'editor-options-replace' );
@@ -72,10 +75,20 @@ settings_fields( 'custom-features' );
 	<legend class="tabs-legend"><?php _e( 'Dashboard', 'sitecore' ); ?></legend>
 
 	<table class="form-table" role="presentation">
-		<?php
-		do_settings_fields( 'custom-features',
-		'scp-settings-section-admin-dashboard' );
-		?>
+		<tr class="admin-field">
+			<th scope="row"><?php _e( 'Custom Dashboard', 'sitecore' ); ?></th>
+			<td>
+				<?php $dashboard->enable_custom_dashboard_callback(); ?>
+			</td>
+		</tr>
+		<?php if ( get_option( 'enable_custom_dashboard', true ) && Compat\acf_pro_ready() ) : ?>
+		<tr class="admin-field">
+			<th scope="row"><?php _e( 'ACF Dashboard Tabs', 'sitecore' ); ?></th>
+			<td>
+				<?php $dashboard->enable_dashboard_tabs_callback(); ?>
+			</td>
+		</tr>
+		<?php endif; ?>
 	</table>
 </fieldset>
 

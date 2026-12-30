@@ -133,6 +133,7 @@ function classes() {
 
 	if (
 		get_option( 'enable_custom_dashboard', false ) &&
+		get_option( 'enable_dashboard_tabs', false ) &&
 		Compat\acf_pro_ready()
 	) {
 		$dashboard_acf = new Classes\Admin\Dashboard_Tabs_ACF;

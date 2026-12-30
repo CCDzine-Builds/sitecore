@@ -32,7 +32,18 @@ class Settings_Fields_Admin_Dashboard extends Settings_Fields {
 				'type'     => 'checkbox',
 				'args'     => [
 					'description' => __( 'Check to replace the default dashboard with a custom dashboard for this website.', 'sitecore' ),
-					'class'       => 'admin-field'
+					'class' => 'admin-field'
+				]
+			],
+			[
+				'id'       => 'enable_dashboard_tabs',
+				'title'    => __( 'ACF Dashboard Tabs', 'sitecore' ),
+				'page'     => 'custom-features',
+				'section'  => 'scp-settings-section-admin-dashboard',
+				'type'     => 'checkbox',
+				'args'     => [
+					'description' => __( 'Check to enable the custom dashboard tabs feature using ACF fields.', 'sitecore' ),
+					'class' => 'admin-field'
 				]
 			]
 		];
@@ -62,6 +73,24 @@ class Settings_Fields_Admin_Dashboard extends Settings_Fields {
 	}
 
 	/**
+	 * Sanitize ACF Dashboard Tabs field
+	 *
+	 * @since  1.0.0
+	 * @access public
+	 * @return boolean
+	 */
+	public function enable_dashboard_tabs_sanitize() {
+
+		$option = get_option( 'enable_dashboard_tabs', false );
+		if ( true == $option ) {
+			$option = true;
+		} else {
+			$option = false;
+		}
+		return apply_filters( 'scp_enable_dashboard_tabs', $option );
+	}
+
+	/**
 	 * Custom Dashboard field callback
 	 *
 	 * @since  1.0.0
@@ -74,6 +103,40 @@ class Settings_Fields_Admin_Dashboard extends Settings_Fields {
 		$order    = 0;
 		$field_id = $fields[$order]['id'];
 		$option   = $this->enable_custom_dashboard_sanitize();
+
+		$html = sprintf(
+			'<fieldset><legend class="screen-reader-text">%s</legend>',
+			$fields[$order]['title']
+		);
+		$html .= sprintf(
+			'<label for="%s">',
+			$field_id
+		);
+		$html .= sprintf(
+			'<input type="checkbox" id="%s" name="%s" value="1" %s /> %s',
+			$field_id,
+			$field_id,
+			checked( 1, $option, false ),
+			$fields[$order]['args']['description']
+		);
+		$html .= '</label></fieldset>';
+
+		echo $html;
+	}
+
+	/**
+	 * ACF Dashboard Tabs field callback
+	 *
+	 * @since  1.0.0
+	 * @access public
+	 * @return void
+	 */
+	public function enable_dashboard_tabs_callback() {
+
+		$fields   = $this->settings_fields;
+		$order    = 1;
+		$field_id = $fields[$order]['id'];
+		$option   = $this->enable_dashboard_tabs_sanitize();
 
 		$html = sprintf(
 			'<fieldset><legend class="screen-reader-text">%s</legend>',
