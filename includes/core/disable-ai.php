@@ -89,7 +89,7 @@ add_action(
  * Renders the AI Features checkbox field.
  */
 function scp_disable_field_cb() {
-	$value = get_option( 'scp_disable_ai', '0' ); var_dump( platform_version() );
+	$value = get_option( 'scp_disable_ai', '0' );
 	?>
 	<label for="scp_disable_ai">
 		<input
