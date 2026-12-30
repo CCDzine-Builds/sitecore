@@ -123,7 +123,7 @@ function settings() {
 		ns( 'Settings', 'Settings_Fields_Admin' )         => f( 'settings', 'settings-fields-admin.php' ),
 		ns( 'Settings', 'Settings_Fields_Network_Admin_Menu' ) => f( 'settings', 'settings-fields-network-admin-menu.php' ),
 		ns( 'Settings', 'Settings_Fields_Admin_Users' )        => f( 'settings', 'settings-fields-admin-users.php' ),
-		ns( 'Settings', 'Settings_Fields_Tools' )          => f( 'settings', 'settings-fields-developer.php' ),
+		ns( 'Settings', 'Settings_Fields_Tools' )          => f( 'settings', 'settings-fields-tools.php' ),
 		ns( 'Settings', 'Settings_Fields_Media_Images' )       => f( 'settings', 'settings-fields-media-images.php' ),
 	];
 	spl_autoload_register(
