@@ -30,7 +30,9 @@ function setup() {
 
 	if ( get_option( 'enable_custom_admin_footer', true ) ) {
 		add_filter( 'admin_footer_text', $ns( 'admin_footer_primary' ), 99 );
-		add_filter( 'update_footer', $ns( 'admin_footer_secondary' ), 99 );
+		if ( dev_email() ) {
+			add_filter( 'update_footer', $ns( 'admin_footer_secondary' ), 99 );
+		}
 	}
 }
 
@@ -59,18 +61,21 @@ function site_name() {
  * Plugin credit
  *
  * @since  1.0.0
- * @return string
+ * @return mixed
  */
 function plugin_credit() {
 
-	$html = sprintf(
-		'%s %s <a href="%s" target="_blank" rel="nofollow">%s</a> %s',
-		get_bloginfo( 'name' ),
-		esc_html__( 'is managed by the', 'sitecore' ),
-		esc_url( SCP_PLUGIN_URL ),
-		esc_html( SCP_NAME ),
-		esc_html__( 'plugin', 'sitecore' )
-	);
+	$html = false;
+	if ( ! empty( SCP_NAME ) && ! empty( SCP_PLUGIN_URL ) ) {
+		$html = sprintf(
+			'%s %s <a href="%s" target="_blank" rel="nofollow">%s</a> %s',
+			get_bloginfo( 'name' ),
+			esc_html__( 'is managed by the', 'sitecore' ),
+			esc_url( SCP_PLUGIN_URL ),
+			esc_html( SCP_NAME ),
+			esc_html__( 'plugin', 'sitecore' )
+		);
+	}
 	return $html;
 }
 
@@ -78,17 +83,20 @@ function plugin_credit() {
  * Developer website
  *
  * @since  1.0.0
- * @return string
+ * @return mixed
  */
 function dev_website() {
 
-	$html = sprintf(
-		'%s %s <a href="%s" target="_blank" rel="nofollow">%s</a>',
-		get_bloginfo( 'name' ),
-		esc_html__( 'website was designed & developed by', 'sitecore' ),
-		esc_url( SCP_DEV_URL ),
-		esc_html( SCP_DEV_NAME )
-	);
+	$html = false;
+	if ( ! empty( SCP_DEV_NAME ) && ! empty( SCP_DEV_URL ) ) {
+		$html = sprintf(
+			'%s %s <a href="%s" target="_blank" rel="nofollow">%s</a>',
+			get_bloginfo( 'name' ),
+			esc_html__( 'website was designed & developed by', 'sitecore' ),
+			esc_url( SCP_DEV_URL ),
+			esc_html( SCP_DEV_NAME )
+		);
+	}
 	return $html;
 }
 
@@ -96,18 +104,21 @@ function dev_website() {
  * Developer email
  *
  * @since  1.0.0
- * @return string
+ * @return mixed
  */
 function dev_email() {
 
-	$html = sprintf(
-		'%s %s %s <a href="mailto:%s">%s</a>',
-		esc_html__( 'Contact', 'sitecore' ),
-		esc_html( SCP_DEV_NAME ),
-		esc_html__( 'for website assistance:', 'sitecore' ),
-		esc_html( SCP_DEV_EMAIL ),
-		esc_html( SCP_DEV_EMAIL )
-	);
+	$html = false;
+	if ( ! empty( SCP_DEV_NAME ) && ! empty( SCP_DEV_EMAIL ) ) {
+		$html = sprintf(
+			'%s %s %s <a href="mailto:%s">%s</a>',
+			esc_html__( 'Contact', 'sitecore' ),
+			esc_html( SCP_DEV_NAME ),
+			esc_html__( 'for website assistance:', 'sitecore' ),
+			esc_html( SCP_DEV_EMAIL ),
+			esc_html( SCP_DEV_EMAIL )
+		);
+	}
 	return $html;
 }
 
@@ -122,7 +133,11 @@ function dev_email() {
  * @return void
  */
 function admin_footer_primary() {
-	echo plugin_credit();
+	if ( plugin_credit() ) {
+		echo plugin_credit();
+	} else {
+		echo site_name();
+	}
 }
 
 /**
