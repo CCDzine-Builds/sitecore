@@ -180,6 +180,14 @@ if ( ! defined( 'SCP_CONFIG' ) ) {
 		'dev_email' => sanitize_email( '' ),
 
 		/**
+		 * Plugin name
+		 *
+		 * @since 1.0.0
+		 * @var   string The name of the plugin.
+		 */
+		'plugin_name' => SCP_NAME,
+
+		/**
 		 * Plugin URL
 		 *
 		 * @since 1.0.0
