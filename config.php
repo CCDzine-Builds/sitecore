@@ -177,7 +177,7 @@ if ( ! defined( 'SCP_CONFIG' ) ) {
 		 * @since 1.0.0
 		 * @var   string The URL of the developer/agency.
 		 */
-		'dev_email' => sanitize_email( '' ),
+		'dev_email' => sanitize_email( 'greg@ccdzine.com' ),
 
 		/**
 		 * Plugin name
