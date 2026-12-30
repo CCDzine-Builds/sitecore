@@ -13,18 +13,15 @@
 namespace SiteCore\Remove_Blog;
 
 use function SiteCore\Core\{
-	is_classicpress,
-	platform_version
+	can_ai
 };
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// Stop if ClassicPress or Wp version is too low..
-if ( ! is_classicpress() && platform_version() < (integer)'7.0' ) {
-	return;
-} elseif ( is_classicpress() ) {
+// Stop if ClassicPress or if WP version is too low.
+if ( ! can_ai() ) {
 	return;
 }
 

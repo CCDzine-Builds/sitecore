@@ -13,6 +13,7 @@ namespace SiteCore\Views\Admin;
 use SiteCore\Classes\Settings as Settings;
 
 use function SiteCore\Core\{
+	can_ai,
 	can_fse
 };
 
@@ -35,12 +36,14 @@ settings_fields( 'custom-features' );
 					<?php $settings->fix_update_in_progress_callback(); ?>
 				</td>
 			</tr>
+			<?php if ( can_ai() ) : ?>
 			<tr class="admin-field">
 				<th scope="row"><?php _e( 'Disable AI', 'sitecore' ); ?></th>
 				<td>
 					<?php $settings->disable_ai_callback(); ?>
 				</td>
 			</tr>
+			<?php endif; ?>
 			<tr class="admin-field">
 				<th scope="row"><?php _e( 'Disable Site Health', 'sitecore' ); ?></th>
 				<td>

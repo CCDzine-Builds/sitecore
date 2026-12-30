@@ -241,6 +241,26 @@ function can_fse() {
 }
 
 /**
+ * AI capable
+ *
+ * Checks if AI functionality is available.
+ *
+ * @since  1.0.0
+ * @return boolean Returns true if WP 7.0+.
+ */
+function can_ai() {
+
+	if ( is_classicpress() ) {
+		return false;
+	}
+
+	if ( (integer) platform_version() >= (integer) '7.0' ) {
+		return true;
+	}
+	return false;
+}
+
+/**
  * Dashboard type
  *
  * @since  1.0.0
