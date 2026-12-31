@@ -317,6 +317,8 @@ if ( ! defined( 'SCP_ALLOW_ADMIN_COLOR_PICKER' ) ) {
  * Compatibility with Applied Content Forms
  * and Advanced Custom Fields.
  *
+ * Put the bundled plugin in `includes/vendor`.
+ *
  * @since 1.0.0
  * @var   array Plugin directory and core file.
  */
