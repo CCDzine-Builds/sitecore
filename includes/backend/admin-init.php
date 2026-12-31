@@ -12,9 +12,11 @@ namespace SiteCore\Admin;
 
 use SiteCore\{
 	Classes        as Classes,
-	Compatibility  as Compat,
 	Classes\Vendor as Vendor,
 	Core           as Core
+};
+use function SiteCore\Compatibility\{
+	has_acf
 };
 
 // Restrict direct access.
@@ -134,7 +136,7 @@ function classes() {
 	if (
 		get_option( 'enable_custom_dashboard', false ) &&
 		get_option( 'enable_dashboard_tabs', false ) &&
-		Compat\acf_pro_ready()
+		has_acf()
 	) {
 		$dashboard_acf = new Classes\Admin\Dashboard_Tabs_ACF;
 		$dashboard_acf->add_page();
@@ -368,7 +370,7 @@ function menus_widgets() {
 function remove_menu_items() {
 
 	// Stop if no content metabox on the ACF content tools screen.
-	if ( ! class_exists( 'acf' )	) {
+	if ( ! has_acf()	) {
 		return;
 	}
 

@@ -29,8 +29,6 @@ function setup() {
 			add_filter( 'ds_show_health_link', '__return_false' );
 		} );
 	}
-
-	add_action( 'init', $ns( 'ds_acf_tools_link' ) );
 }
 
 /**
@@ -60,83 +58,32 @@ if ( ! function_exists( 'is_plugin_active' ) ) {
 }
 
 /**
- * ACF is active
+ * Has ACF
  *
- * Checks for the Advanced Custom Fields plugin.
+ * Returns `applied` first for Applied Content Forms
+ * fallback `advanced` for Advanced Custom Fields Pro.
+ * Returns false if neither.
  *
- * @since  1.0.0
- * @return boolean Returns true if the plugin is installed & active.
- */
-function active_acf() {
-
-	if ( is_plugin_active( 'advanced-custom-fields/acf.php' ) ||
-		is_plugin_active( 'applied-content-forms/acf.php' ) )
-	{
-		return true;
-	}
-	return false;
-}
-
-/**
- * ACF PRO is active
- *
- * Checks for the Advanced Custom Fields PRO plugin
- * and for the same core class bundled in this plugin.
+ * This plugin was not developed for use with the basic
+ * version of Advanced Custom Fields.
  *
  * @since  1.0.0
- * @return boolean Returns true if the plugin is installed & active.
+ * @return mixed
  */
-function active_acf_pro() {
+function has_acf() {
 
-	if (
-		is_plugin_active( 'advanced-custom-fields-pro/acf.php' ) ||
-		is_plugin_active( 'applied-content-forms/acf.php' )
-	) {
-		return true;
+	if ( defined( 'ACF_APPLIED' ) && true == ACF_APPLIED ) {
+		return 'applied';
+	} elseif ( defined( 'ACF_PRO' ) && true == ACF_PRO ) {
+		return 'advanced';
 	}
-	return false;
-}
-
-/**
- * ACF ready
- *
- * Returns true if ACF or ACF PRO is found.
- *
- * @since  1.0.0
- * @return boolean Returns true if ACF is found.
- */
-function acf_ready() {
-
-	// Return true if ready.
-	if ( active_acf() || active_acf_pro() ) {
-		return true;
-	}
-
-	// Otherwise return false.
-	return false;
-}
-
-/**
- * ACF Pro ready
- *
- * Returns true if ACF PRO is found.
- *
- * @since  1.0.0
- * @return boolean Returns true if ACF is found.
- */
-function acf_pro_ready() {
-
-	// Return true if ready.
-	if ( active_acf_pro() ) {
-		return true;
-	}
-
-	// Otherwise return false.
 	return false;
 }
 
 /**
  * Dashboard Summary Widget filters
+ *
+ * Filters the link to the ACF tools page.
  *
  * @link https://github.com/CCDzine-Builds/dashboard-summary
  *
@@ -145,12 +92,18 @@ function acf_pro_ready() {
  */
 function ds_acf_tools_link() {
 
-	if ( ! is_plugin_active( 'dashboard-summary/dashboard-summary.php' ) ) {
+	if ( ! is_plugin_active( 'dashboard-summary-widget/dashboard-summary-widget.php' ) ) {
 		return;
 	}
 
-	// Filters the link to the ACF tools page.
-	add_filter( 'ds_acf_link_tools', function() {
-		return 'tools.php?page=acf-tools';
-	} );
+	// If Applied Content Forms.
+	if ( defined( 'ACF_APPLIED' ) && ACF_APPLIED ) {
+		$link = 'admin.php?page=acf-tools';
+
+	// Presume Advanced Custom fields.
+	} else {
+		$link = 'tools.php?page=acf-tools';
+	}
+	return $link;
 }
+add_filter( 'ds_acf_link_tools', __NAMESPACE__ . '\ds_acf_tools_link' );

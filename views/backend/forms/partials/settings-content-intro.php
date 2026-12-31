@@ -11,6 +11,9 @@
 namespace SiteCore\Views\Admin\Content_Settings_Intro;
 
 use SiteCore\Users as Users;
+use function SiteCore\Compatibility\{
+	has_acf
+};
 
 function content_settings_intro( $content = '' ) {
 
@@ -29,7 +32,7 @@ function content_settings_intro( $content = '' ) {
 	);
 
 	// If ACF is active.
-	if ( current_user_can( 'develop' ) && class_exists( 'acf' ) ) {
+	if ( current_user_can( 'develop' ) && has_acf() ) {
 
 		$content .= sprintf(
 			'<p>%s</p>',

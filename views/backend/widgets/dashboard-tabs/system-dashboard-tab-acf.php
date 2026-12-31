@@ -14,6 +14,9 @@ use function SiteCore\Core\{
 	platform_version,
 };
 use SiteCore\System_Summary as Summary;
+use function SiteCore\Compatibility\{
+	has_acf
+};
 
 // Platform avatar.
 if ( is_classicpress() ) {
@@ -30,7 +33,7 @@ if ( is_classicpress() ) {
 }
 
 $edit_options = 'options.php';
-if ( is_plugin_active( 'applied-content-forms/acf.php' ) ) {
+if ( 'applied' == has_acf() ) {
 	$acf_options = acf()->settings['options_editor'];
 	if ( $acf_options ) {
 		$edit_options = 'tools.php?page=acfe-options';

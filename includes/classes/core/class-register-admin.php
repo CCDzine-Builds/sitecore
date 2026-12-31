@@ -11,6 +11,9 @@
 namespace SiteCore\Classes\Core;
 
 use SiteCore\Classes\Admin as Backend_Class;
+use function SiteCore\Compatibility\{
+	has_acf
+};
 
 // Restrict direct access.
 if ( ! defined( 'ABSPATH' ) ) {
@@ -150,7 +153,7 @@ class Register_Admin extends Register_Type {
 	 */
 	public function add_pages() {
 
-		if ( ! class_exists( 'acf' ) ) {
+		if ( ! has_acf()	) {
 			return;
 		}
 

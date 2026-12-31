@@ -10,7 +10,9 @@
 
 namespace SiteCore\Classes\Admin;
 
-use SiteCore\Compatibility as Compat;
+use function SiteCore\Compatibility\{
+	has_acf
+};
 
 // Restrict direct access.
 if ( ! defined( 'ABSPATH' ) ) {
@@ -118,7 +120,7 @@ class Add_Page {
 		 * Add an ACF options page and load field groups
 		 * if ACF options page function is available.
 		 */
-		if ( $this->page_options['acf'] && Compat\active_acf_pro() ) {
+		if ( $this->page_options['acf'] && has_acf() ) {
 			add_action( 'acf/init', [ $this, 'acf_page_init' ], $this->priority );
 			add_action( 'acf/init', [ $this, 'acf_field_groups' ] );
 

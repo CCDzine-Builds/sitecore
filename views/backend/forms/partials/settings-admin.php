@@ -11,11 +11,12 @@
 namespace SiteCore\Views\Admin;
 
 use SiteCore\Classes\Settings as Settings;
-use SiteCore\Compatibility as Compat;
-
 use function SiteCore\Core\{
 	is_classicpress,
 	can_fse
+};
+use function SiteCore\Compatibility\{
+	has_acf
 };
 
 $settings  = new Settings\Settings_Fields_Admin;
@@ -81,7 +82,7 @@ settings_fields( 'custom-features' );
 				<?php $dashboard->enable_custom_dashboard_callback(); ?>
 			</td>
 		</tr>
-		<?php if ( Compat\fields_plugin_active() ) : ?>
+		<?php if ( has_acf() ) : ?>
 		<tr id="enable_dashboard_tabs_wrap" class="admin-field">
 			<th scope="row"><?php _e( 'ACF Dashboard Tabs', 'sitecore' ); ?></th>
 			<td>
