@@ -52,6 +52,20 @@ class Sample_Page extends Add_Page {
 	}
 
 	/**
+	 * Enqueue page scripts
+	 *
+	 * @since  1.0.0
+	 * @access public
+	 * @param  string $hook The page ID.
+	 * @return void
+	 */
+	public function admin_enqueue_scripts( $hook ) {
+		if ( $this->options['menu_slug'] !== $hook ) {
+			return;
+		}
+	}
+
+	/**
 	 * Tabbed content
 	 *
 	 * Add content to the tabbed section of the page.

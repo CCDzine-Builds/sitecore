@@ -53,6 +53,28 @@ class Sample_Subpage extends Add_Page {
 	}
 
 	/**
+	 * Enqueue page scripts
+	 *
+	 * @since  1.0.0
+	 * @access public
+	 * @param  string $hook The page ID.
+	 * @return void
+	 */
+	public function admin_enqueue_scripts( $hook ) {
+
+		/**
+		 * This may need to be changed depending on
+		 * the parent page. For example, if added as
+		 * a child of `options-general.php` then the
+		 * CMS adds the `settings_page_` prefix to
+		 * the page ID string.
+		 */
+		if ( $this->options['menu_slug'] !== $hook ) {
+			return;
+		}
+	}
+
+	/**
 	 * Tabbed content
 	 *
 	 * Add content to the tabbed section of the page.

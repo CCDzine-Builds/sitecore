@@ -143,6 +143,9 @@ class Add_Page {
 		// Enqueue admin scripts.
 		add_action( 'admin_enqueue_scripts', [ $this, 'admin_enqueue_scripts' ] );
 
+		$screen = $this->page_options['menu_slug'];
+		add_action( "admin_print_footer_scripts", [ $this, 'admin_print_scripts' ] );
+
 		// Print admin styles to head.
 		add_action( 'admin_print_styles', [ $this, 'admin_print_styles' ], 20 );
 	}
@@ -1165,9 +1168,17 @@ class Add_Page {
 	 *
 	 * @since  1.0.0
 	 * @access public
+	 * @param  string $hook The page ID.
 	 * @return void
 	 */
-	public function admin_enqueue_scripts() {}
+	public function admin_enqueue_scripts( $hook ) {
+
+		/*
+		if ( 'enter page ID' !== $hook ) {
+			return;
+		}
+		*/
+	}
 
 	/**
 	 * Print page styles
@@ -1192,23 +1203,9 @@ class Add_Page {
 		// Get the primary tabs for this page.
 		$tabs = $this->get_content_tabs();
 
-		if ( is_array( $tabs ) && count( $tabs ) > 1 ) :
-		?>
-		<script>
-		// Open current tab after refresh page
-		$(function() {
-			$('a[data-toggle="tab"]').on('click', function(e) {
-				window.localStorage.setItem('activeTab', $(e.target).attr('href'));
-			});
-			var activeTab = window.localStorage.getItem('activeTab');
-			if (activeTab) {
-				$('.admin-tabs-list li a[href="' + activeTab + '"]').tab('show');
-				//window.localStorage.removeItem("activeTab");
-			}
-		});
-		</script>
-		<?php
-		endif; // If $tabs
+		if ( is_array( $tabs ) && count( $tabs ) > 1 ) {
+			// Tabs script.
+		}
 	}
 
 	/**

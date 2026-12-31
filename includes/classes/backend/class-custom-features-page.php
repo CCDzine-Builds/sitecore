@@ -53,6 +53,33 @@ class Custom_Features_Page extends Add_Page {
 	}
 
 	/**
+	 * Enqueue page scripts
+	 *
+	 * A bit of UI enhancement.
+	 *
+	 * @since  1.0.0
+	 * @access public
+	 * @param  string $hook The page ID.
+	 * @return void
+	 */
+	public function admin_enqueue_scripts( $hook ) {
+
+		// `settings_page_` added because of the settings parent.
+		if ( 'settings_page_custom-features' !== $hook ) {
+			return;
+		}
+
+		// Script suffix.
+		if ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) {
+			$suffix = '';
+		} else {
+			$suffix = '.min';
+		}
+
+		wp_enqueue_script( 'scp-custom-features-page', SCP_URL . "assets/js/custom-features-page{$suffix}.js", [], null, true );
+	}
+
+	/**
 	 * Tabbed content
 	 *
 	 * Add content to the tabbed section of the page.
