@@ -80,7 +80,6 @@ function f( $dir, $file ) {
 function core() {
 
 	$classes = [
-		ns( 'Core', 'Editor_Options' ) => f( 'core', 'editor-options.php' ),
 		ns( 'Core', 'Register_Type' )  => f( 'core', 'register-type.php' ),
 		ns( 'Core', 'Register_Admin' ) => f( 'core', 'register-admin.php' ),
 		ns( 'Core', 'Register_Tax' )   => f( 'core', 'register-tax.php' ),
@@ -139,6 +138,7 @@ function settings() {
 function tools() {
 
 	$classes = [
+		ns( 'Tools', 'Editor_Options' ) => f( 'tools', 'editor-options.php' ),
 		ns( 'Tools', 'Manage_Fields' ) => f( 'tools', 'manage-fields.php' ),
 		ns( 'Tools', 'Customizer_Reset' ) => f( 'tools', 'customizer-reset.php' ),
 		ns( 'Tools', 'Disable_User_Toolbar' ) => f( 'tools', 'disable-user-toolbar.php' )

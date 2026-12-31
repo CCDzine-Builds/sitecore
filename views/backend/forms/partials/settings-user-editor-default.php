@@ -9,7 +9,7 @@
  */
 
 // Alias namespaces.
-use SiteCore\Classes\Core as Core;
+use SiteCore\Classes\Tools as Tools;
 
 ?>
 <table class="form-table">
@@ -17,7 +17,7 @@ use SiteCore\Classes\Core as Core;
 		<th scope="row"><?php _e( 'Default Editor', 'sitecore' ); ?></th>
 		<td>
 		<?php wp_nonce_field( 'allow-user-settings', 'editor-options-user-settings' ); ?>
-		<?php Core\Editor_Options :: editor_settings_default(); ?>
+		<?php Tools\Editor_Options :: editor_settings_default(); ?>
 		</td>
 	</tr>
 </table>

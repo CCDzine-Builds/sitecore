@@ -4,11 +4,11 @@
  *
  * @package    Site_Core
  * @subpackage Classes
- * @category   Core
+ * @category   Tools
  * @since      1.0.0
  */
 
-namespace SiteCore\Classes\Core;
+namespace SiteCore\Classes\Tools;
 
 // Restrict direct access.
 if ( ! defined( 'ABSPATH' ) ) {

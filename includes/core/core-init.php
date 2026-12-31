@@ -95,22 +95,6 @@ function classes() {
 
 	$admin_type = new Core_Class\Register_Admin;
 	$admin_type->add_type();
-
-	/**
-	 * Editor options for WordPress
-	 *
-	 * Not run for ClassicPress.
-	 * The `Core\is_classicpress()` function checks for ClassicPress.
-	 *
-	 * Not run if the Classic Editor plugin is active.
-	 */
-	if ( ! is_classicpress() ) {
-		if ( ! is_plugin_active( 'classic-editor/classic-editor.php' ) ) {
-			if ( get_option( 'enable_tinymce_editor', true ) ) {
-				new Core_Class\Editor_Options;
-			}
-		}
-	}
 }
 
 /**

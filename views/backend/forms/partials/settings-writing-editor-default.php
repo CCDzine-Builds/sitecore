@@ -9,10 +9,10 @@
  */
 
 // Alias namespaces.
-use SiteCore\Classes\Core as Core;
+use SiteCore\Classes\Tools as Tools;
 
 // Editor settings.
-$settings = Core\Editor_Options :: get_settings( 'refresh' );
+$settings = Tools\Editor_Options :: get_settings( 'refresh' );
 
 ?>
 <div class="tinymce-editor-options">

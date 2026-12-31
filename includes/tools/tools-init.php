@@ -18,6 +18,7 @@ use SiteCore\{
 	Disable_Toolbar   as Disable_Toolbar,
 	Remove_Customizer as Remove_Customizer
 };
+use function SiteCore\Core\is_classicpress;
 
 // Restrict direct access.
 if ( ! defined( 'ABSPATH' ) ) {
@@ -90,6 +91,22 @@ function classes() {
 
 	if ( get_option( 'customizer_reset', false ) ) {
 		Tools_Class\Customizer_Reset :: instance();
+	}
+
+	/**
+	 * Editor options for WordPress
+	 *
+	 * Not run for ClassicPress.
+	 * The `Core\is_classicpress()` function checks for ClassicPress.
+	 *
+	 * Not run if the Classic Editor plugin is active.
+	 */
+	if ( ! is_classicpress() ) {
+		if ( ! is_plugin_active( 'classic-editor/classic-editor.php' ) ) {
+			if ( get_option( 'enable_tinymce_editor', true ) ) {
+				new Tools_Class\Editor_Options;
+			}
+		}
 	}
 }
 
