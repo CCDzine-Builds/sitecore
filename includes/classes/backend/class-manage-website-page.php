@@ -27,13 +27,15 @@ class Manage_Website_Page extends Add_Page {
 	public function __construct() {
 
 		if ( current_user_can( 'edit_others_posts' ) ) {
-			$page_title  = __( 'Help Managing This Website', 'sitecore' );
-			$menu_title  = __( 'Manage Website', 'sitecore' );
-			$description = __( 'This page provides you with help managing this website.' );
+			$page_title  = __( 'Website Management', 'sitecore' );
+			$menu_title  = __( 'Management', 'sitecore' );
+			$description = __( 'This page is ready for you to develop.' );
+			$menu_icon   = 'dashicons-hammer';
 		} else {
-			$page_title  = __( 'Help Using This Website', 'sitecore' );
+			$page_title  = __( 'Website Help', 'sitecore' );
 			$menu_title  = __( 'Website Help', 'sitecore' );
 			$description = __( 'This page provides you with help using this website.' );
+			$menu_icon   = 'dashicons-welcome-learn-more';
 		}
 
 		$labels = [
@@ -43,14 +45,11 @@ class Manage_Website_Page extends Add_Page {
 		];
 
 		$options = [
-			'acf' => [
-				'acf_page'   => true,
-				'capability' => 'hide_publish_metabox', // Dummy capability.
-			],
+			'acf'         => false,
 			'capability'  => 'read',
 			'menu_slug'   => 'manage-website',
 			'parent_slug' => 'index.php',
-			'icon_url'    => 'dashicons-welcome-learn-more',
+			'icon_url'    => $menu_icon,
 			'position'    => 1,
 			'screen_options' => false,
 		];
@@ -82,23 +81,15 @@ class Manage_Website_Page extends Add_Page {
 	 */
 	public function page_content() {
 
-		if ( current_user_can( 'develop' ) ) {
-			$page_message = sprintf(
-				'<h2 style="padding: 0;">%s</h2>',
-				__( 'Developer Notice', 'sitecore' )
-			);
+		if ( current_user_can( 'manage_options' ) ) {
+			$page_message  = '<hr />';
 			$page_message .= sprintf(
-				'<p>%s</p>',
-				__( 'This Advanced Custom Fields message field is added via the <code>ACF_Manage_Site</code> class. It is provided as demonstration of adding a field group from the <code>acf_field_groups()</code> method.', 'sitecore' )
-			);
-		} elseif ( current_user_can( 'manage_options' ) ) {
-			$page_message = sprintf(
 				'<h2 style="padding: 0;">%s</h2>',
 				__( 'Administrator Notice', 'sitecore' )
 			);
 			$page_message .= sprintf(
 				'<p>%s</p>',
-				__( 'This is a sample page to demonstrate adding a page. Have your website developer add to this page or remove it.', 'sitecore' )
+				__( 'Either get to work developing this page or deactivate it in <code style="font-size: 12px;">includes/backend/admin-init.php</code>.', 'sitecore' )
 			);
 		} else {
 			$page_message = sprintf(
@@ -107,68 +98,9 @@ class Manage_Website_Page extends Add_Page {
 			);
 			$page_message .= sprintf(
 				'<p>%s</p>',
-				__( 'Sorry, this is a sample page to demonstrate adding a page.', 'sitecore' )
+				__( 'Sorry, this is page is not ready to provide help.', 'sitecore' )
 			);
 		}
 		return $page_message;
-	}
-
-	/**
-	 * Field groups
-	 *
-	 * Register field groups for this options page.
-	 *
-	 * @since  1.0.0
-	 * @access public
-	 * @return void
-	 */
-	public function acf_field_groups() {
-
-		if ( function_exists( 'acf_add_local_field_group' ) ) :
-
-			acf_add_local_field_group( [
-				'key'    => 'group_6408c44b12845',
-				'title'  => __( 'Manage Website', 'sitecore' ),
-				'fields' => [
-					[
-						'key'               => 'field_6408c48bfd582',
-						'label'             => null,
-						'name'              => '',
-						'aria-label'        => '',
-						'type'              => 'message',
-						'instructions'      => __( '', 'sitecore' ),
-						'required'          => 0,
-						'conditional_logic' => 0,
-						'wrapper'           => [
-							'width' => '',
-							'class' => '',
-							'id'    => '',
-						],
-						'message'   => $this->page_content(),
-						'new_lines' => false,
-						'esc_html'  => 0,
-					],
-				],
-				'location' => [
-					[
-						[
-							'param'    => 'options_page',
-							'operator' => '==',
-							'value'    => 'manage-website',
-						],
-					],
-				],
-				'menu_order'            => 0,
-				'position'              => 'acf_after_title',
-				'style'                 => 'seamless',
-				'label_placement'       => 'top',
-				'instruction_placement' => 'label',
-				'hide_on_screen'        => '',
-				'active'                => true,
-				'description'           => __( '', 'sitecore' ),
-				'show_in_rest'          => 0
-			] );
-
-		endif;
 	}
 }

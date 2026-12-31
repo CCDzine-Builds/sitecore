@@ -133,6 +133,9 @@ function setup() {
  */
 function classes() {
 
+	$manage = new Classes\Admin\Manage_Website_Page;
+	$manage->add_page();
+
 	if (
 		get_option( 'enable_custom_dashboard', false ) &&
 		get_option( 'enable_dashboard_tabs', false ) &&

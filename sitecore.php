@@ -185,18 +185,12 @@ add_action( 'init', __NAMESPACE__ . '\load_plugin_textdomain' );
  */
 function plugin_page_link( $links ) {
 
-	$page = '';
-	if ( get_option( 'enable_custom_dashboard', false ) ) {
-		$page = 'index.php';
-	} else {
-		return $links;
-	}
-
+	$page = 'index.php?page=manage-website';
 	$url  = apply_filters( 'scp_plugin_page_link_url', $page );
 	$html = sprintf(
 			'<a href="%s" class="scp-plugin-page-link">%s</a>',
 			esc_url( admin_url( $url ) ),
-			__( 'Help', 'sitecore' )
+			__( 'Manage', 'sitecore' )
 	);
 	$link = [ $html ];
 
