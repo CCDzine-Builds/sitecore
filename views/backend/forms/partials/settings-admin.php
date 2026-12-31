@@ -75,14 +75,14 @@ settings_fields( 'custom-features' );
 	<legend class="tabs-legend"><?php _e( 'Dashboard', 'sitecore' ); ?></legend>
 
 	<table class="form-table" role="presentation">
-		<tr class="admin-field">
+		<tr id="enable_custom_dashboard_wrap" class="admin-field">
 			<th scope="row"><?php _e( 'Custom Dashboard', 'sitecore' ); ?></th>
 			<td>
 				<?php $dashboard->enable_custom_dashboard_callback(); ?>
 			</td>
 		</tr>
-		<?php if ( get_option( 'enable_custom_dashboard', true ) && Compat\acf_pro_ready() ) : ?>
-		<tr class="admin-field">
+		<?php if ( Compat\fields_plugin_active() ) : ?>
+		<tr id="enable_dashboard_tabs_wrap" class="admin-field">
 			<th scope="row"><?php _e( 'ACF Dashboard Tabs', 'sitecore' ); ?></th>
 			<td>
 				<?php $dashboard->enable_dashboard_tabs_callback(); ?>
